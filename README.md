@@ -26,9 +26,9 @@ PAO — программа для анализа и организации ар�
 - **75** тестов суммарно — OK.
 - Python compileall, JavaScript node --check и bash -n macOS launcher — OK.
 - ZIP собран, проверен на целостность; кэши Python/pytest исключены.
-- SHA-256: `a8605ad396d8d6e9a2862fc357d692a84c9e9d9a201191879ba724e123344ed1`.
+- SHA-256: `7b1983db9c38a33c269d8aea09f5bf772e871cd896ebe3562c31880a8945204e`.
 
-**[Открыть успешный GitHub Actions run #117 и скачать PAO-1.1.0-dev artifact](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609434718)**.
+**[Открыть успешный GitHub Actions run #121 и скачать PAO-1.1.0-dev artifact](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609997892)**.
 
 ## Статус
 
