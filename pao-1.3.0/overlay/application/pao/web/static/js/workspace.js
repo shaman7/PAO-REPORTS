@@ -40,16 +40,35 @@
         <option value="excluded" ${f.file_excluded?'selected':''}>Исключено</option>
       </select> <button class="btn small" data-preview="${esc(f.rel_path)}">Просмотр</button></td></tr>`).join('')}
       </tbody></table></div><p class="small muted">Найденные файлы не экспортируются автоматически. Решения хранятся отдельно от результатов сканирования.</p></div>`;
-    root.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',()=>{
+    root.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',async()=>{
+      const url='/api/workspace/preview?scan_id='+encodeURIComponent(scan.scan_id)+'&path='+encodeURIComponent(b.dataset.preview);
       const overlay=document.createElement('div');
-      overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10000;padding:3vh 3vw;display:flex;flex-direction:column;gap:10px';
+      overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:10000;padding:3vh 3vw;display:flex;flex-direction:column;gap:10px';
       const bar=document.createElement('div'); bar.style.cssText='display:flex;justify-content:space-between;color:white;align-items:center';
       const label=document.createElement('b'); label.textContent=b.dataset.preview;
       const close=document.createElement('button'); close.className='btn'; close.textContent='Закрыть'; close.onclick=()=>overlay.remove();
-      const frame=document.createElement('iframe'); frame.setAttribute('sandbox',''); frame.referrerPolicy='no-referrer';
-      frame.style.cssText='width:100%;height:100%;border:0;background:white;border-radius:8px';
-      frame.src='/api/workspace/preview?scan_id='+encodeURIComponent(scan.scan_id)+'&path='+encodeURIComponent(b.dataset.preview);
-      bar.append(label,close); overlay.append(bar,frame); document.body.append(overlay);
+      const body=document.createElement('div'); body.style.cssText='flex:1;min-height:0;background:white;border-radius:8px;overflow:auto;color:#111';
+      bar.append(label,close); overlay.append(bar,body); document.body.append(overlay);
+      try {
+        const response=await fetch(url);
+        if(!response.ok) throw new Error('HTTP '+response.status);
+        const type=response.headers.get('content-type')||'';
+        if(type.includes('text/html')) {
+          const frame=document.createElement('iframe'); frame.setAttribute('sandbox',''); frame.referrerPolicy='no-referrer';
+          frame.style.cssText='width:100%;height:100%;border:0'; frame.src=url; body.append(frame);
+        } else if(type.startsWith('image/')) {
+          const img=document.createElement('img'); img.src=url; img.style.cssText='max-width:100%;max-height:100%;object-fit:contain;display:block;margin:auto'; body.append(img);
+        } else if(type.includes('application/pdf')) {
+          const frame=document.createElement('iframe'); frame.style.cssText='width:100%;height:100%;border:0'; frame.src=url; body.append(frame);
+        } else {
+          const data=await response.json();
+          if(data.kind==='text'||data.kind==='source') {
+            const pre=document.createElement('pre'); pre.textContent=data.content||''; pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;margin:0;font:13px/1.5 ui-monospace,monospace'; body.append(pre);
+          } else if(data.kind==='archive') {
+            const pre=document.createElement('pre'); pre.textContent=(data.items||[]).map(x=>(x.directory?'📁 ':'📄 ')+x.name+'  ('+x.size+' bytes)').join('\n')+(data.truncated?'\n…список ограничен':''); pre.style.cssText='white-space:pre-wrap;padding:16px;margin:0'; body.append(pre);
+          } else { body.textContent=data.message||'Предпросмотр недоступен.'; body.style.padding='16px'; }
+        }
+      } catch(e) { body.textContent=e.message; body.style.padding='16px'; }
     }));
     root.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',async()=>{
       await api('/api/workspace/decision',{method:'PUT',body:JSON.stringify({scope:'project',key:b.dataset.project,excluded:b.dataset.excluded!=='1',status:b.dataset.excluded==='1'?'review':'excluded',reason:'Решение пользователя'})}); await openWorkspace();
