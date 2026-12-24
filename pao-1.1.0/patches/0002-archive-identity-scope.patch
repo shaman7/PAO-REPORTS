@@ -1,0 +1,39 @@
+diff --git a/pao/archive_analyzer/analyzer.py b/pao/archive_analyzer/analyzer.py
+--- a/pao/archive_analyzer/analyzer.py
++++ b/pao/archive_analyzer/analyzer.py
+@@ -79,8 +79,13 @@
+         name, text = item["name"], item["text"]
+         base = PurePosixPath(name).name.lower()
+         versions.extend(extract_versions(PurePosixPath(name).name, text, PurePosixPath(name).name))
+-        for lib, pattern in LIBRARY_PATTERNS.items():
+-            if re.search(pattern, text, re.IGNORECASE):
+-                libraries.add(lib)
++        # Библиотечные сигналы извлекаем из файлов метаданных/зависимостей,
++        # а не из произвольного README/CHANGELOG. Иначе упоминание чужого
++        # проекта в документации может подменить принадлежность внешнего ZIP.
++        if base in DEP_FILES:
++            for lib, pattern in LIBRARY_PATTERNS.items():
++                if re.search(pattern, text, re.IGNORECASE):
++                    libraries.add(lib)
+         if base == "package.json":
+             try:
+                 data = json.loads(text)
+diff --git a/pao/core/pipeline.py b/pao/core/pipeline.py
+--- a/pao/core/pipeline.py
++++ b/pao/core/pipeline.py
+@@ -158,12 +158,17 @@
+             errors.append({"path": rel, "stage": "archive", "message": archive["error"]})
+         for warning in archive.get("warnings", []):
+             warnings.append(f"{rel}: {warning}")
+-        archive_texts = [item.get("text", "") for item in archive.pop("texts", [])]
+-        texts.extend(archive_texts)
++        # Внутренний текст уже обработан archive_analyzer для метаданных и версий.
++        # Не используем произвольную прозу как равный сигнал классификации
++        # внешнего ZIP: она может содержать упоминания другого проекта.
++        archive.pop("texts", None)
+         libraries.extend(archive.get("libraries", []))
+         hints.extend(h.get("name", "") for h in archive.get("project_hints", []) if h.get("name"))
+         versions.extend(archive.get("versions", []))
+-        archive["projects_detected"] = classifier.detect_projects(rel, name, archive_texts, libraries, hints)
++        archive["projects_detected"] = classifier.detect_projects(rel, name, [], libraries, hints)
+         record["archive"] = archive
