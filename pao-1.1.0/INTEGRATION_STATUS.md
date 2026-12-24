@@ -14,7 +14,7 @@
 
 ## Проверки CI
 
-GitHub Actions [run #121](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609997892) — **success**.
+GitHub Actions [run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753) — **success**.
 
 - 42 исходных теста PAO v1.0.0 — пройдены.
 - 33 регрессионных теста PAO 1.1.0-dev — пройдены.
@@ -42,10 +42,11 @@ GitHub Actions [run #121](https://github.com/shaman7/PAO-REPORTS/actions/runs/51
 - Размер: 148072 байта.
 - Содержимое: 86 файлов, включая оба запускателя, README, CHANGELOG, отчёты-примеры и SHA256SUMS.
 - ZIP integrity: проверка архива прошла.
-- Локальный smoke test в Linux: сервер стартовал; `/`, `/api/health`, `/api/state`, `/api/progress` вернули HTTP 200; `/api/health` сообщил версию `1.1.0-dev`.
+- Runtime smoke test в GitHub Actions: Linux и Windows — success; `/`, `/api/health`, `/api/state`, `/api/progress` вернули HTTP 200. macOS runner пока ожидает запуска; bash-синтаксис launcher проверен.
+- End-to-end скан синтетической папки из 18 файлов завершён; созданы 7 отчётов, классификация и UNKNOWN totals согласованы.
 - Служебные `__pycache__`, `.pyc`, `.pytest_cache` в повторной сборке отсутствуют.
-- SHA-256: `7b1983db9c38a33c269d8aea09f5bf772e871cd896ebe3562c31880a8945204e`.
-- Артефакт доступен в [GitHub Actions run #121](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609997892), хранение артефакта — 30 дней.
+- SHA-256: `47ee5b528e7dc2d6498335bfe2bf91ba23cc0c27eb0539f7e4bedaf2a4230faa`.
+- Артефакт доступен в [GitHub Actions run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753), хранение артефакта — 30 дней.
 
 ## Что ещё не подтверждено
 
