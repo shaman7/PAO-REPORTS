@@ -15,4 +15,4 @@ SHA-256: `32df2d35bb34236688f4252d5f9433c86d7a16c11757778c0aabd6559985807f`.
 
 Проверка: `shasum -a 256 -c PAO-1.5.0.zip.sha256` (macOS) или `sha256sum -c PAO-1.5.0.zip.sha256` (Linux).
 
-GitHub Actions build run: [#37](https://github.com/shaman7/PAO-REPORTS/actions/runs/51659868504). Повторная проверка после изменений структуры репозитория: [run #38](https://github.com/shaman7/PAO-REPORTS/actions/runs/51660882176).
+Committed ZIP в этой папке собран в run [#37](https://github.com/shaman7/PAO-REPORTS/actions/runs/51659868504); его SHA-256 указан выше. Полная предыдущая проверка сборочной цепочки, включая macOS, прошла в [run #38](https://github.com/shaman7/PAO-REPORTS/actions/runs/51660882176). Текущая документационная унификация проверяется в [run #41](https://github.com/shaman7/PAO-REPORTS/actions/runs/51663477596): сборка, pytest, Linux и Windows прошли; macOS job ожидает runner. PR #7 остаётся Draft, main по-прежнему содержит исходники 1.2.0-dev.
