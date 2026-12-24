@@ -37,6 +37,10 @@ jobs:
         env:
           PYTHONPATH: application
         run: python -m unittest discover -s tests -v
+      - name: Run packaged application runtime smoke test
+        env:
+          PYTHONPATH: application
+        run: python application/tests/runtime_smoke.py
       - name: Build PAO 1.1.0-dev distribution
         run: |
           mkdir -p build
