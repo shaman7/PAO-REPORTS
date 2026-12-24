@@ -134,6 +134,25 @@ jobs:
           Path('SHA256SUMS.txt').write_text(''.join(f"{x['sha256']}  {x['path']}\n" for x in files),encoding='utf-8')
           PY
           zip -qr -UN=UTF8 ../build/PAO-1.3.0.zip .
+          python - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          archive = Path("../build/PAO-1.3.0.zip")
+          with zipfile.ZipFile(archive) as zf:
+              names = set(zf.namelist())
+              manifest = json.loads(zf.read("BUILD_MANIFEST.json"))
+              missing = [x["path"] for x in manifest["files"] if x["path"] not in names]
+              mismatched = []
+              for item in manifest["files"]:
+                  if item["path"] not in names:
+                      continue
+                  payload = zf.read(item["path"])
+                  if len(payload) != item["size"] or hashlib.sha256(payload).hexdigest() != item["sha256"]:
+                      mismatched.append(item["path"])
+              if missing or mismatched:
+                  raise SystemExit(f"Manifest verification failed: missing={missing[:10]}, mismatched={mismatched[:10]}")
+              print(f"Manifest verified: {len(manifest['files'])} files; UTF-8 paths preserved.")
+          PY
           cd ../build
           sha256sum PAO-1.3.0.zip > PAO-1.3.0.zip.sha256
           unzip -t PAO-1.3.0.zip
