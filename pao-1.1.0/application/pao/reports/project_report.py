@@ -10,6 +10,48 @@ from pao.github_export.planner import plan_for_project
 from pao.reports.generator import _file_view, _master_html, _recommendations
 
 
+def _project_context_rows(result: dict[str, Any], project: str) -> list[dict[str, Any]]:
+    """Return separate context rows for other known projects and true UNKNOWN files."""
+    if project == "UNKNOWN":
+        return []
+
+    rows: list[dict[str, Any]] = []
+    others = [
+        item for item in result.get("projects", [])
+        if item.get("name") not in {project, "UNKNOWN"}
+    ]
+    if others:
+        rows.append({
+            "name": "Другие проекты",
+            "title": "Другие классифицированные проекты скана (для контекста)",
+            "description": "Сумма остальных известных проектов; это не категория UNKNOWN. Подробности — в MASTER_REPORT.html.",
+            "files_count": sum(int(item.get("files_count") or 0) for item in others),
+            "zips": sum(int(item.get("zips") or 0) for item in others),
+            "html": sum(int(item.get("html") or 0) for item in others),
+            "images": sum(int(item.get("images") or 0) for item in others),
+            "version_names": [], "confidence": 0.0, "review_required": False,
+        })
+
+    unknown_files = [
+        item for item in result.get("files", [])
+        if item.get("project") == "UNKNOWN"
+    ]
+    if unknown_files:
+        rows.append({
+            "name": "UNKNOWN",
+            "title": "Неизвестные файлы всего скана (для контекста)",
+            "description": "Файлы без подтверждённой принадлежности; они не входят в выбранный проект.",
+            "files_count": len(unknown_files),
+            "size": sum(int(item.get("size") or 0) for item in unknown_files),
+            "zips": sum(1 for item in unknown_files if item.get("kind") == "archive"),
+            "html": sum(1 for item in unknown_files if item.get("kind") == "html"),
+            "images": sum(1 for item in unknown_files if item.get("kind") == "image"),
+            "version_names": [], "confidence": 0.0,
+            "review_required": True, "review_count": len(unknown_files),
+        })
+    return rows
+
+
 def generate_project_report(result: dict[str, Any], project: str, output: Path) -> Path:
     output = Path(output)
     directory = output / "REPORTS" / "projects"
@@ -36,19 +78,7 @@ def generate_project_report(result: dict[str, Any], project: str, output: Path) 
         if members:
             duplicates.append({**group, "files": members})
 
-    project_list = [info]
-    if project != "UNKNOWN":
-        others = [p for p in result.get("projects", []) if p.get("name") != project]
-        project_list.append({
-            "name": "Другие проекты",
-            "title": "Другие классифицированные проекты скана (для контекста)",
-            "description": "Сводная группа остальных проектов; это не категория UNKNOWN. Подробности — в MASTER_REPORT.html.",
-            "files_count": sum(int(p.get("files_count") or 0) for p in others),
-            "zips": sum(int(p.get("zips") or 0) for p in others),
-            "html": sum(int(p.get("html") or 0) for p in others),
-            "images": sum(int(p.get("images") or 0) for p in others),
-            "version_names": [], "confidence": 0.0, "review_required": False,
-        })
+    project_list = [info, *_project_context_rows(result, project)]
     counts = {
         "files": len(files), "projects": 1, "versions": len({v.get("version") for v in versions}),
         "duplicate_files": sum(len(g["files"]) for g in duplicates),
