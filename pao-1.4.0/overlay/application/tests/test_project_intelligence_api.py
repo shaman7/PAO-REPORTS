@@ -105,3 +105,21 @@ def test_decision_rejects_identity_from_another_source(tmp_path: Path):
         "project_name": "Demo", "excluded": True
     })
     assert response.status_code == 400
+
+
+def test_file_exclusion_is_scoped_and_can_be_restored(tmp_path: Path):
+    client = _client(tmp_path)
+    project = client.get("/api/intelligence/projects").json()["projects"][0]
+    file_item = project["files"][0]
+    payload = {
+        "scope": "file", "identity_id": file_item["file_id"],
+        "project_name": "Demo", "item_path": "old.zip", "label": "old.zip",
+        "excluded": True
+    }
+    response = client.put("/api/intelligence/decision", json=payload)
+    assert response.status_code == 200
+    assert client.get("/api/intelligence/excluded").json()["items"][0]["scope"] == "file"
+    payload["excluded"] = False
+    response = client.put("/api/intelligence/decision", json=payload)
+    assert response.status_code == 200
+    assert client.get("/api/intelligence/excluded").json()["items"] == []
