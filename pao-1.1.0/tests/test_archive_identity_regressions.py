@@ -1,9 +1,25 @@
 import unittest
 
+from pao.archive_analyzer.analyzer import _detect_hints
 from pao.classifier.engine import ProjectClassifier
 
 
 class ArchiveIdentityRegressionTests(unittest.TestCase):
+    def test_readme_mention_is_not_library_evidence(self):
+        hints, libraries, versions = _detect_hints(
+            [{"name": "README.md", "text": "This document mentions BLE_AMAZFIT and MQTT."}],
+            ["README.md"],
+        )
+        self.assertEqual(libraries, [])
+
+    def test_dependency_file_can_provide_library_evidence(self):
+        hints, libraries, versions = _detect_hints(
+            [{"name": "requirements.txt", "text": "bleak\npaho-mqtt\n"}],
+            ["requirements.txt"],
+        )
+        self.assertIn("ble", libraries)
+        self.assertIn("mqtt", libraries)
+
     def test_archive_identity_comes_from_outer_name_and_structured_hint(self):
         classifier = ProjectClassifier()
         result = classifier.classify(
