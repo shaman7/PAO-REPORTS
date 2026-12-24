@@ -1,0 +1,1832 @@
+{
+  "application": "Project Archive Organizer",
+  "version": "1.0.0",
+  "generated_at": "2026-12-24T12:34:55+00:00",
+  "summary": {
+    "scan_id": "example-0001",
+    "status": "completed",
+    "started_at": "2026-12-24T12:34:55+00:00",
+    "finished_at": "2026-12-24T12:34:55+00:00",
+    "duration_seconds": 0.041,
+    "source": "/Users/shaman/Lemon Code/5a90e3fd164a45ae90c20dbd38a745ce/Project_Archive_Organizer_v1.0.0/tests/fixtures/Telegram_Export",
+    "output": "/Users/shaman/Lemon Code/5a90e3fd164a45ae90c20dbd38a745ce/Project_Archive_Organizer_v1.0.0/examples/REPORTS",
+    "total_files": 18,
+    "total_size": 3051,
+    "total_size_human": "3.0 КБ",
+    "counts": {
+      "files": 18,
+      "size": 3051,
+      "projects": 3,
+      "versions": 3,
+      "duplicates": 2,
+      "duplicate_files": 4,
+      "unknown": 10,
+      "needs_review": 10,
+      "errors": 2,
+      "archives": 7,
+      "html": 1,
+      "images": 4,
+      "exact_duplicate_groups": 1,
+      "similar_groups": 1
+    }
+  },
+  "projects": [
+    {
+      "name": "BMS",
+      "title": "BMS",
+      "description": "Системы управления и мониторинга аккумуляторными батареями.",
+      "known": true,
+      "files_count": 4,
+      "size": 1432,
+      "zips": 2,
+      "html": 0,
+      "images": 2,
+      "versions": [
+        {
+          "version": "5.9",
+          "source": "README.md",
+          "file": "BMS_v5.9.zip",
+          "rel_path": "BMS_v5.9.zip",
+          "file_id": "f_02278d4c8625fa17",
+          "evidence": "Battery Management System for LiFePO4 pack, version 5.9"
+        },
+        {
+          "version": "4.4.5",
+          "source": "README.md",
+          "file": "BMS_v4.4.5.zip",
+          "rel_path": "BMS_v4.4.5.zip",
+          "file_id": "f_2b9ac62fa24c87d6",
+          "evidence": "Battery Management System for LiFePO4 pack, version 4.4.5"
+        }
+      ],
+      "version_names": [
+        "5.9",
+        "4.4.5"
+      ],
+      "confidence": 0.838,
+      "review_required": false,
+      "review_count": 0,
+      "manual_count": 0,
+      "automatic_count": 4,
+      "classification": "automatic"
+    },
+    {
+      "name": "SMART_MIRROR",
+      "title": "Smart Mirror",
+      "description": "Умное зеркало: HTML-интерфейс, погода, часы и модули.",
+      "known": true,
+      "files_count": 3,
+      "size": 336,
+      "zips": 0,
+      "html": 1,
+      "images": 0,
+      "versions": [],
+      "version_names": [],
+      "confidence": 0.913,
+      "review_required": false,
+      "review_count": 0,
+      "manual_count": 0,
+      "automatic_count": 3,
+      "classification": "automatic"
+    },
+    {
+      "name": "THERMOSTAT",
+      "title": "Thermostat / Ferroli",
+      "description": "Термостаты и управление отоплением, включая Ferroli.",
+      "known": true,
+      "files_count": 1,
+      "size": 419,
+      "zips": 1,
+      "html": 0,
+      "images": 0,
+      "versions": [
+        {
+          "version": "1.2",
+          "source": "VERSION",
+          "file": "Thermostat_Ferroli_v1.2.zip",
+          "rel_path": "Thermostat_Ferroli_v1.2.zip",
+          "file_id": "f_3a17ed6fbe4095cf",
+          "evidence": "1.2"
+        }
+      ],
+      "version_names": [
+        "1.2"
+      ],
+      "confidence": 0.889,
+      "review_required": false,
+      "review_count": 0,
+      "manual_count": 0,
+      "automatic_count": 1,
+      "classification": "automatic"
+    }
+  ],
+  "files": [
+    {
+      "id": "f_2b9ac62fa24c87d6",
+      "rel_path": "BMS_v4.4.5.zip",
+      "name": "BMS_v4.4.5.zip",
+      "parent": ".",
+      "ext": ".zip",
+      "size": 586,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4548795,
+      "sha256": "404f4289377e052d11d03ae6c266b8478ba28102ceb76c9b9b078fc6541c5190",
+      "kind": "archive",
+      "project": "BMS",
+      "confidence": 0.926,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "признак «battery management system» (+8)",
+        "признак «battery management» (+8)",
+        "токен «bms» (+4)",
+        "сочетание bms, battery (+3)",
+        "шаблон пути «*bms*» (+2)"
+      ],
+      "versions": [
+        {
+          "version": "4.4.5",
+          "source": "README.md",
+          "evidence": "Battery Management System for LiFePO4 pack, version 4.4.5"
+        },
+        {
+          "version": "4.4.5",
+          "source": "VERSION",
+          "evidence": "4.4.5"
+        }
+      ],
+      "archive": {
+        "format": "zip",
+        "valid": true,
+        "error": null,
+        "encrypted": false,
+        "members_count": 4,
+        "files_count": 4,
+        "dirs_count": 1,
+        "total_uncompressed": 178,
+        "compressed_size": 176,
+        "max_ratio": 1.1290322580645162,
+        "too_many_files": false,
+        "bomb_risk": false,
+        "zip_slip_risk": false,
+        "suspicious_paths": [],
+        "duplicate_names": [],
+        "truncated_members": false,
+        "integrity": "ok",
+        "integrity_note": "CRC всех элементов проверены.",
+        "warnings": [],
+        "directories": [
+          "src"
+        ],
+        "readmes": [
+          "README.md"
+        ],
+        "source_files": [
+          "src/main.cpp"
+        ],
+        "config_files": [
+          "platformio.ini"
+        ],
+        "dependency_files": [
+          "platformio.ini"
+        ],
+        "top_level": [
+          "(корень)",
+          "src"
+        ],
+        "project_type": [
+          "PlatformIO / ESP32"
+        ],
+        "project_hints": [
+          {
+            "name": "esp32dev",
+            "source": "platformio.ini",
+            "confidence": 0.5
+          },
+          {
+            "name": "BMS",
+            "source": "README",
+            "confidence": 0.5
+          }
+        ],
+        "libraries": [
+          "esp32",
+          "platformio",
+          "platformio-lib_deps"
+        ],
+        "versions": [
+          {
+            "version": "4.4.5",
+            "source": "README.md",
+            "evidence": "Battery Management System for LiFePO4 pack, version 4.4.5"
+          },
+          {
+            "version": "4.4.5",
+            "source": "VERSION",
+            "evidence": "4.4.5"
+          }
+        ],
+        "projects_detected": [
+          "BMS"
+        ],
+        "members_total": 4,
+        "members_preview": [
+          {
+            "name": "platformio.ini",
+            "size": 70,
+            "compressed": 62,
+            "crc": 2124917364,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "README.md",
+            "size": 64,
+            "compressed": 66,
+            "crc": 716746836,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "VERSION",
+            "size": 6,
+            "compressed": 8,
+            "crc": 1604737737,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "src/main.cpp",
+            "size": 38,
+            "compressed": 40,
+            "crc": 107903852,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          }
+        ],
+        "members_truncated": false
+      },
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": [
+        {
+          "project": "BMS",
+          "score": 25,
+          "evidence": [
+            "признак «battery management system» (+8)",
+            "признак «battery management» (+8)",
+            "токен «bms» (+4)",
+            "сочетание bms, battery (+3)",
+            "шаблон пути «*bms*» (+2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f_02278d4c8625fa17",
+      "rel_path": "BMS_v5.9.zip",
+      "name": "BMS_v5.9.zip",
+      "parent": ".",
+      "ext": ".zip",
+      "size": 704,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4552896,
+      "sha256": "4b33414ce59947c060fe321da0aa577ddc2daadf37a5e798417bba426130e370",
+      "kind": "archive",
+      "project": "BMS",
+      "confidence": 0.926,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "признак «battery management system» (+8)",
+        "признак «battery management» (+8)",
+        "токен «bms» (+4)",
+        "сочетание bms, battery (+3)",
+        "шаблон пути «*bms*» (+2)"
+      ],
+      "versions": [
+        {
+          "version": "5.9",
+          "source": "README.md",
+          "evidence": "Battery Management System for LiFePO4 pack, version 5.9"
+        },
+        {
+          "version": "5.9",
+          "source": "VERSION",
+          "evidence": "5.9"
+        }
+      ],
+      "archive": {
+        "format": "zip",
+        "valid": true,
+        "error": null,
+        "encrypted": false,
+        "members_count": 5,
+        "files_count": 5,
+        "dirs_count": 1,
+        "total_uncompressed": 186,
+        "compressed_size": 186,
+        "max_ratio": 1.1290322580645162,
+        "too_many_files": false,
+        "bomb_risk": false,
+        "zip_slip_risk": false,
+        "suspicious_paths": [],
+        "duplicate_names": [],
+        "truncated_members": false,
+        "integrity": "ok",
+        "integrity_note": "CRC всех элементов проверены.",
+        "warnings": [],
+        "directories": [
+          "src"
+        ],
+        "readmes": [
+          "README.md"
+        ],
+        "source_files": [
+          "src/main.cpp",
+          "src/balancer.cpp"
+        ],
+        "config_files": [
+          "platformio.ini"
+        ],
+        "dependency_files": [
+          "platformio.ini"
+        ],
+        "top_level": [
+          "(корень)",
+          "src"
+        ],
+        "project_type": [
+          "PlatformIO / ESP32"
+        ],
+        "project_hints": [
+          {
+            "name": "esp32dev",
+            "source": "platformio.ini",
+            "confidence": 0.5
+          },
+          {
+            "name": "BMS",
+            "source": "README",
+            "confidence": 0.5
+          }
+        ],
+        "libraries": [
+          "esp32",
+          "platformio",
+          "platformio-lib_deps"
+        ],
+        "versions": [
+          {
+            "version": "5.9",
+            "source": "README.md",
+            "evidence": "Battery Management System for LiFePO4 pack, version 5.9"
+          },
+          {
+            "version": "5.9",
+            "source": "VERSION",
+            "evidence": "5.9"
+          }
+        ],
+        "projects_detected": [
+          "BMS"
+        ],
+        "members_total": 5,
+        "members_preview": [
+          {
+            "name": "platformio.ini",
+            "size": 70,
+            "compressed": 62,
+            "crc": 2124917364,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "README.md",
+            "size": 62,
+            "compressed": 64,
+            "crc": 3269492802,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "VERSION",
+            "size": 4,
+            "compressed": 6,
+            "crc": 976476353,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "src/main.cpp",
+            "size": 36,
+            "compressed": 38,
+            "crc": 681088747,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "src/balancer.cpp",
+            "size": 14,
+            "compressed": 16,
+            "crc": 1758069076,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          }
+        ],
+        "members_truncated": false
+      },
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": [
+        {
+          "project": "BMS",
+          "score": 25,
+          "evidence": [
+            "признак «battery management system» (+8)",
+            "признак «battery management» (+8)",
+            "токен «bms» (+4)",
+            "сочетание bms, battery (+3)",
+            "шаблон пути «*bms*» (+2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f_3a17ed6fbe4095cf",
+      "rel_path": "Thermostat_Ferroli_v1.2.zip",
+      "name": "Thermostat_Ferroli_v1.2.zip",
+      "parent": ".",
+      "ext": ".zip",
+      "size": 419,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4573443,
+      "sha256": "1d6982a9db2e84ebdd7e7dbe692640d7661b494f953b83d7c61b2fefef5b2e41",
+      "kind": "archive",
+      "project": "THERMOSTAT",
+      "confidence": 0.889,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "признак «ferroli» (+8)",
+        "признак «thermostat» (+8)",
+        "признак «управление котлом» (+8)",
+        "шаблон пути «*thermostat*» (+2)",
+        "шаблон пути «*ferroli*» (+2)"
+      ],
+      "versions": [
+        {
+          "version": "1.2",
+          "source": "VERSION",
+          "evidence": "1.2"
+        }
+      ],
+      "archive": {
+        "format": "zip",
+        "valid": true,
+        "error": null,
+        "encrypted": false,
+        "members_count": 3,
+        "files_count": 3,
+        "dirs_count": 0,
+        "total_uncompressed": 99,
+        "compressed_size": 101,
+        "max_ratio": 1.028169014084507,
+        "too_many_files": false,
+        "bomb_risk": false,
+        "zip_slip_risk": false,
+        "suspicious_paths": [],
+        "duplicate_names": [],
+        "truncated_members": false,
+        "integrity": "ok",
+        "integrity_note": "CRC всех элементов проверены.",
+        "warnings": [],
+        "directories": [],
+        "readmes": [
+          "README.md"
+        ],
+        "source_files": [
+          "thermostat.ino"
+        ],
+        "config_files": [],
+        "dependency_files": [],
+        "top_level": [
+          "(корень)"
+        ],
+        "project_type": [
+          "Arduino"
+        ],
+        "project_hints": [
+          {
+            "name": "Thermostat Ferroli",
+            "source": "README",
+            "confidence": 0.5
+          }
+        ],
+        "libraries": [
+          "mqtt"
+        ],
+        "versions": [
+          {
+            "version": "1.2",
+            "source": "VERSION",
+            "evidence": "1.2"
+          }
+        ],
+        "projects_detected": [
+          "THERMOSTAT"
+        ],
+        "members_total": 3,
+        "members_preview": [
+          {
+            "name": "README.md",
+            "size": 73,
+            "compressed": 71,
+            "crc": 2989107093,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "version.txt",
+            "size": 4,
+            "compressed": 6,
+            "crc": 1453692509,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "thermostat.ino",
+            "size": 22,
+            "compressed": 24,
+            "crc": 3739114634,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          }
+        ],
+        "members_truncated": false
+      },
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": [
+        {
+          "project": "THERMOSTAT",
+          "score": 28,
+          "evidence": [
+            "признак «ferroli» (+8)",
+            "признак «thermostat» (+8)",
+            "признак «управление котлом» (+8)",
+            "шаблон пути «*thermostat*» (+2)",
+            "шаблон пути «*ferroli*» (+2)"
+          ]
+        },
+        {
+          "project": "TUYA2MQTT",
+          "score": 2,
+          "evidence": [
+            "токен «mqtt» (+2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f_3db2c4eab972510b",
+      "rel_path": "corrupt.zip",
+      "name": "corrupt.zip",
+      "parent": ".",
+      "ext": ".zip",
+      "size": 31,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4569564,
+      "sha256": "0dbea607a190ad06482ffda407f2f389766da0ae2f613d972128d8b640334442",
+      "kind": "archive",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": {
+        "format": "zip",
+        "valid": false,
+        "error": "Повреждённый или недоступный ZIP: File is not a zip file",
+        "encrypted": false,
+        "members_count": 0,
+        "files_count": 0,
+        "dirs_count": 0,
+        "total_uncompressed": 0,
+        "compressed_size": 0,
+        "max_ratio": 0.0,
+        "too_many_files": false,
+        "bomb_risk": false,
+        "zip_slip_risk": false,
+        "suspicious_paths": [],
+        "duplicate_names": [],
+        "truncated_members": false,
+        "integrity": "bad",
+        "integrity_note": "",
+        "warnings": [],
+        "directories": [],
+        "readmes": [],
+        "source_files": [],
+        "config_files": [],
+        "dependency_files": [],
+        "top_level": [],
+        "project_type": [],
+        "project_hints": [],
+        "libraries": [],
+        "versions": [],
+        "projects_detected": [],
+        "members_total": 0,
+        "members_preview": [],
+        "members_truncated": false
+      },
+      "html": null,
+      "image": null,
+      "error": "Повреждённый или недоступный ZIP: File is not a zip file",
+      "scores": []
+    },
+    {
+      "id": "f_78907f14915cf120",
+      "rel_path": "empty.txt",
+      "name": "empty.txt",
+      "parent": ".",
+      "ext": ".txt",
+      "size": 0,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.456853,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "document",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_e39538e7f27a7bf5",
+      "rel_path": "notes.txt",
+      "name": "notes.txt",
+      "parent": ".",
+      "ext": ".txt",
+      "size": 77,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.456468,
+      "sha256": "e573ebef71e253d54465e0fa02c15a050d8b9b7fe09dd872ec166e5712f31c64",
+      "kind": "document",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_639c4bda493c983b",
+      "rel_path": "notes_backup.zip",
+      "name": "notes_backup.zip",
+      "parent": ".",
+      "ext": ".zip",
+      "size": 259,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4563582,
+      "sha256": "14680a59782dd48a66eef9568ae2994f2c406401b54f77d5d7e38648272f2f23",
+      "kind": "archive",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": {
+        "format": "zip",
+        "valid": true,
+        "error": null,
+        "encrypted": false,
+        "members_count": 2,
+        "files_count": 2,
+        "dirs_count": 1,
+        "total_uncompressed": 32,
+        "compressed_size": 39,
+        "max_ratio": 0.8484848484848485,
+        "too_many_files": false,
+        "bomb_risk": false,
+        "zip_slip_risk": false,
+        "suspicious_paths": [],
+        "duplicate_names": [],
+        "truncated_members": false,
+        "integrity": "ok",
+        "integrity_note": "CRC всех элементов проверены.",
+        "warnings": [],
+        "directories": [
+          "data"
+        ],
+        "readmes": [
+          "readme.txt"
+        ],
+        "source_files": [],
+        "config_files": [],
+        "dependency_files": [],
+        "top_level": [
+          "(корень)",
+          "data"
+        ],
+        "project_type": [],
+        "project_hints": [],
+        "libraries": [],
+        "versions": [],
+        "projects_detected": [],
+        "members_total": 2,
+        "members_preview": [
+          {
+            "name": "readme.txt",
+            "size": 28,
+            "compressed": 33,
+            "crc": 1702060075,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          },
+          {
+            "name": "data/list.txt",
+            "size": 4,
+            "compressed": 6,
+            "crc": 408365719,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          }
+        ],
+        "members_truncated": false
+      },
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_d44c8dec471a99f0",
+      "rel_path": "old_project.rar",
+      "name": "old_project.rar",
+      "parent": ".",
+      "ext": ".rar",
+      "size": 16,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4574335,
+      "sha256": "688ed7178b5047417f85547f97b1ee1f84aababb9947d8e4e3477334db91f584",
+      "kind": "archive",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": {
+        "format": "rar",
+        "valid": false,
+        "unsupported": true,
+        "error": "Формат .rar не поддерживается в v1.0. Архив не распаковывался.",
+        "warnings": [
+          "Поддержка RAR/7z/TAR запланирована как расширяемая и не входит в обязательные зависимости."
+        ],
+        "projects_detected": [],
+        "members_total": 0,
+        "members_preview": [],
+        "members_truncated": false
+      },
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_5d5025e815076a91",
+      "rel_path": "suspicious_paths.zip",
+      "name": "suspicious_paths.zip",
+      "parent": ".",
+      "ext": ".zip",
+      "size": 237,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4571335,
+      "sha256": "810d7913aa20db5517746b16682429a72f3cf6e135fa5a267f314c2460885758",
+      "kind": "archive",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено.",
+        "Архив содержит подозрительные пути (Zip Slip) или превышает лимиты безопасности. Требуется ручная проверка."
+      ],
+      "versions": [],
+      "archive": {
+        "format": "zip",
+        "valid": true,
+        "error": null,
+        "encrypted": false,
+        "members_count": 2,
+        "files_count": 2,
+        "dirs_count": 2,
+        "total_uncompressed": 5,
+        "compressed_size": 9,
+        "max_ratio": 0.6,
+        "too_many_files": false,
+        "bomb_risk": false,
+        "zip_slip_risk": true,
+        "suspicious_paths": [
+          "../../evil.txt"
+        ],
+        "duplicate_names": [],
+        "truncated_members": false,
+        "integrity": "ok",
+        "integrity_note": "CRC всех элементов проверены.",
+        "warnings": [
+          "Обнаружены подозрительные пути (Zip Slip). Распаковка запрещена, архив помечен для проверки."
+        ],
+        "directories": [
+          "../..",
+          "ok"
+        ],
+        "readmes": [
+          "ok/readme.txt"
+        ],
+        "source_files": [],
+        "config_files": [],
+        "dependency_files": [],
+        "top_level": [
+          "..",
+          "ok"
+        ],
+        "project_type": [],
+        "project_hints": [],
+        "libraries": [],
+        "versions": [],
+        "projects_detected": [],
+        "members_total": 2,
+        "members_preview": [
+          {
+            "name": "../../evil.txt",
+            "size": 3,
+            "compressed": 5,
+            "crc": 2183870971,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": true
+          },
+          {
+            "name": "ok/readme.txt",
+            "size": 2,
+            "compressed": 4,
+            "crc": 2044517703,
+            "is_dir": false,
+            "encrypted": false,
+            "suspicious": false
+          }
+        ],
+        "members_truncated": false
+      },
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_f94b0fa989fdd15c",
+      "rel_path": "images/bms_scheme_diagram.png",
+      "name": "bms_scheme_diagram.png",
+      "parent": "images",
+      "ext": ".png",
+      "size": 73,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4558396,
+      "sha256": "8b6ea24f2daa0b108497ede36e5d680a121a33029400352c544a0cafd57a023f",
+      "kind": "image",
+      "project": "BMS",
+      "confidence": 0.75,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "токен «bms» (+4)",
+        "шаблон пути «*bms*» (+2)"
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": {
+        "category": "схема",
+        "category_key": "scheme",
+        "reason": "Ключевое слово в имени: «scheme».",
+        "width": 3,
+        "height": 2,
+        "format": "png",
+        "valid": true,
+        "error": null,
+        "original_name": "bms_scheme_diagram.png",
+        "note": "Оригинальное имя и файл сохранены без изменений.",
+        "linked_project": "BMS"
+      },
+      "error": null,
+      "scores": [
+        {
+          "project": "BMS",
+          "score": 6,
+          "evidence": [
+            "токен «bms» (+4)",
+            "шаблон пути «*bms*» (+2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f_f589761073861ad7",
+      "rel_path": "images/logo_bms.png",
+      "name": "logo_bms.png",
+      "parent": "images",
+      "ext": ".png",
+      "size": 69,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4561322,
+      "sha256": "6b2ae147e9897dd1ed9cc76204b4975b3628acfdb9a6b4218ba1afe46de9452b",
+      "kind": "image",
+      "project": "BMS",
+      "confidence": 0.75,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "токен «bms» (+4)",
+        "шаблон пути «*bms*» (+2)"
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": {
+        "category": "логотип",
+        "category_key": "logo",
+        "reason": "Ключевое слово в имени: «logo».",
+        "width": 1,
+        "height": 1,
+        "format": "png",
+        "valid": true,
+        "error": null,
+        "original_name": "logo_bms.png",
+        "note": "Оригинальное имя и файл сохранены без изменений.",
+        "linked_project": "BMS"
+      },
+      "error": null,
+      "scores": [
+        {
+          "project": "BMS",
+          "score": 6,
+          "evidence": [
+            "токен «bms» (+4)",
+            "шаблон пути «*bms*» (+2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f_e0af80022faff57d",
+      "rel_path": "images/photo_device_board.png",
+      "name": "photo_device_board.png",
+      "parent": "images",
+      "ext": ".png",
+      "size": 73,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4560397,
+      "sha256": "20b592a629ca4bd4ac2df0fa6ba4f8924e836ed297922a062cd6c63beb4f8c08",
+      "kind": "image",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": {
+        "category": "фотография устройства",
+        "category_key": "photo",
+        "reason": "Ключевое слово в имени: «photo».",
+        "width": 2,
+        "height": 2,
+        "format": "png",
+        "valid": true,
+        "error": null,
+        "original_name": "photo_device_board.png",
+        "note": "Оригинальное имя и файл сохранены без изменений.",
+        "linked_project": "UNKNOWN"
+      },
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_ae77cd946bcc9f4a",
+      "rel_path": "images/screenshot_dashboard.png",
+      "name": "screenshot_dashboard.png",
+      "parent": "images",
+      "ext": ".png",
+      "size": 73,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4559457,
+      "sha256": "c509193fae43fa4466f8f3f8f47329bbf1d4f00e1e88ecd54bfe2fbd534a3c28",
+      "kind": "image",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": {
+        "category": "скриншот интерфейса",
+        "category_key": "screenshot",
+        "reason": "Ключевое слово в имени: «screenshot».",
+        "width": 4,
+        "height": 3,
+        "format": "png",
+        "valid": true,
+        "error": null,
+        "original_name": "screenshot_dashboard.png",
+        "note": "Оригинальное имя и файл сохранены без изменений.",
+        "linked_project": "UNKNOWN"
+      },
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_a205d7189eba486a",
+      "rel_path": "nested/deep/копия_notes.txt",
+      "name": "копия_notes.txt",
+      "parent": "nested/deep",
+      "ext": ".txt",
+      "size": 77,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4567046,
+      "sha256": "e573ebef71e253d54465e0fa02c15a050d8b9b7fe09dd872ec166e5712f31c64",
+      "kind": "document",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_142589e4dae7c788",
+      "rel_path": "nested/deep/файл с юникодом.txt",
+      "name": "файл с юникодом.txt",
+      "parent": "nested/deep",
+      "ext": ".txt",
+      "size": 21,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4568038,
+      "sha256": "4f67a852deac1c3b6c9ae8f99ce55b0b6cd4aa9d4692201acd510ffe6bd0643d",
+      "kind": "document",
+      "project": "UNKNOWN",
+      "confidence": 0.0,
+      "needs_review": true,
+      "classification_source": "automatic",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": []
+    },
+    {
+      "id": "f_f5cfc1ee5d5224af",
+      "rel_path": "smart_mirror/app.js",
+      "name": "app.js",
+      "parent": "smart_mirror",
+      "ext": ".js",
+      "size": 58,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4556575,
+      "sha256": "1f1cbad43e73555dbf94b21cd93963a6e4c0b4a8790de3eb48601c99450a9758",
+      "kind": "script",
+      "project": "SMART_MIRROR",
+      "confidence": 0.92,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "признак «smart mirror» (+8)",
+        "признак «smartmirror» (+8)",
+        "токен «mirror» (+2)",
+        "сочетание mirror, module (+3)",
+        "шаблон пути «*smart*mirror*» (+2)"
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": [
+        {
+          "project": "SMART_MIRROR",
+          "score": 23,
+          "evidence": [
+            "признак «smart mirror» (+8)",
+            "признак «smartmirror» (+8)",
+            "токен «mirror» (+2)",
+            "сочетание mirror, module (+3)",
+            "шаблон пути «*smart*mirror*» (+2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f_2f6b8677d2290e7c",
+      "rel_path": "smart_mirror/index.html",
+      "name": "index.html",
+      "parent": "smart_mirror",
+      "ext": ".html",
+      "size": 236,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4554687,
+      "sha256": "12499356732e603bb012c7afbf46e77ac516f2172416f1aead8d4bb9b656757c",
+      "kind": "html",
+      "project": "SMART_MIRROR",
+      "confidence": 0.909,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "признак «smart mirror» (+8)",
+        "признак «smartmirror» (+8)",
+        "токен «mirror» (+2)",
+        "шаблон пути «*smart*mirror*» (+2)"
+      ],
+      "versions": [],
+      "archive": null,
+      "html": {
+        "valid": true,
+        "error": null,
+        "title": "Smart Mirror",
+        "headings": [
+          "Smart Mirror Dashboard"
+        ],
+        "interface_name": "Smart Mirror",
+        "has_css": true,
+        "has_js": true,
+        "inline_styles": 0,
+        "inline_style_attrs": 0,
+        "inline_scripts": 0,
+        "script_count": 1,
+        "style_links": [
+          "style.css"
+        ],
+        "script_srcs": [
+          "app.js"
+        ],
+        "images": [],
+        "local_refs": [
+          "app.js",
+          "style.css"
+        ],
+        "external_deps": [],
+        "libraries": [],
+        "standalone_app": true,
+        "standalone_reason": "Есть интерфейс, стили и/или скрипты; похоже на самостоятельное приложение.",
+        "app_score": 5,
+        "truncated": false,
+        "linked_project": "SMART_MIRROR",
+        "standalone_project": true
+      },
+      "image": null,
+      "error": null,
+      "scores": [
+        {
+          "project": "SMART_MIRROR",
+          "score": 20,
+          "evidence": [
+            "признак «smart mirror» (+8)",
+            "признак «smartmirror» (+8)",
+            "токен «mirror» (+2)",
+            "шаблон пути «*smart*mirror*» (+2)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f_b37e1b6353c5582b",
+      "rel_path": "smart_mirror/style.css",
+      "name": "style.css",
+      "parent": "smart_mirror",
+      "ext": ".css",
+      "size": 42,
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "mtime_ts": 1798115030.4555664,
+      "sha256": "f89c7055a765fd3b4921ac47e8ee1e096d9b589d07cb504a275af1d93aacfc2f",
+      "kind": "style",
+      "project": "SMART_MIRROR",
+      "confidence": 0.909,
+      "needs_review": false,
+      "classification_source": "automatic",
+      "evidence": [
+        "признак «smart mirror» (+8)",
+        "признак «smartmirror» (+8)",
+        "токен «mirror» (+2)",
+        "шаблон пути «*smart*mirror*» (+2)"
+      ],
+      "versions": [],
+      "archive": null,
+      "html": null,
+      "image": null,
+      "error": null,
+      "scores": [
+        {
+          "project": "SMART_MIRROR",
+          "score": 20,
+          "evidence": [
+            "признак «smart mirror» (+8)",
+            "признак «smartmirror» (+8)",
+            "токен «mirror» (+2)",
+            "шаблон пути «*smart*mirror*» (+2)"
+          ]
+        }
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "project": "BMS",
+      "version": "4.4.5",
+      "source": "README.md",
+      "file": "BMS_v4.4.5.zip",
+      "rel_path": "BMS_v4.4.5.zip",
+      "file_id": "f_2b9ac62fa24c87d6",
+      "evidence": "Battery Management System for LiFePO4 pack, version 4.4.5"
+    },
+    {
+      "project": "BMS",
+      "version": "4.4.5",
+      "source": "VERSION",
+      "file": "BMS_v4.4.5.zip",
+      "rel_path": "BMS_v4.4.5.zip",
+      "file_id": "f_2b9ac62fa24c87d6",
+      "evidence": "4.4.5"
+    },
+    {
+      "project": "BMS",
+      "version": "5.9",
+      "source": "README.md",
+      "file": "BMS_v5.9.zip",
+      "rel_path": "BMS_v5.9.zip",
+      "file_id": "f_02278d4c8625fa17",
+      "evidence": "Battery Management System for LiFePO4 pack, version 5.9"
+    },
+    {
+      "project": "BMS",
+      "version": "5.9",
+      "source": "VERSION",
+      "file": "BMS_v5.9.zip",
+      "rel_path": "BMS_v5.9.zip",
+      "file_id": "f_02278d4c8625fa17",
+      "evidence": "5.9"
+    },
+    {
+      "project": "THERMOSTAT",
+      "version": "1.2",
+      "source": "VERSION",
+      "file": "Thermostat_Ferroli_v1.2.zip",
+      "rel_path": "Thermostat_Ferroli_v1.2.zip",
+      "file_id": "f_3a17ed6fbe4095cf",
+      "evidence": "1.2"
+    }
+  ],
+  "comparisons": [
+    {
+      "project": "BMS",
+      "from_version": "4.4.5",
+      "to_version": "5.9",
+      "from_file": "BMS_v4.4.5.zip",
+      "to_file": "BMS_v5.9.zip",
+      "from_rel_path": "BMS_v4.4.5.zip",
+      "to_rel_path": "BMS_v5.9.zip",
+      "added_count": 1,
+      "removed_count": 0,
+      "changed_count": 3,
+      "same_count": 1,
+      "added": [
+        "src/balancer.cpp"
+      ],
+      "removed": [],
+      "changed": [
+        "README.md",
+        "VERSION",
+        "src/main.cpp"
+      ],
+      "same": [
+        "platformio.ini"
+      ],
+      "lists_truncated": false,
+      "structure_added": [],
+      "structure_removed": [],
+      "method": "Сравнение по именам, размерам и CRC32 из ZIP-заголовков (не побайтовое сравнение распакованного кода)."
+    }
+  ],
+  "duplicates": [
+    {
+      "kind": "exact",
+      "title": "Точные дубликаты (SHA-256)",
+      "reason": "SHA-256 полностью совпадает у 2 файлов. Это точные копии, а не разные версии.",
+      "confidence": 1.0,
+      "sha256": "e573ebef71e253d54465e0fa02c15a050d8b9b7fe09dd872ec166e5712f31c64",
+      "files": [
+        {
+          "id": "f_e39538e7f27a7bf5",
+          "name": "notes.txt",
+          "rel_path": "notes.txt",
+          "project": "UNKNOWN",
+          "size": 77,
+          "sha256": "e573ebef71e253d54465e0fa02c15a050d8b9b7fe09dd872ec166e5712f31c64",
+          "kind": "document"
+        },
+        {
+          "id": "f_a205d7189eba486a",
+          "name": "копия_notes.txt",
+          "rel_path": "nested/deep/копия_notes.txt",
+          "project": "UNKNOWN",
+          "size": 77,
+          "sha256": "e573ebef71e253d54465e0fa02c15a050d8b9b7fe09dd872ec166e5712f31c64",
+          "kind": "document"
+        }
+      ],
+      "id": "dup-1"
+    },
+    {
+      "kind": "similar_archive",
+      "title": "Похожие ZIP-архивы (вероятно, разные версии)",
+      "reason": "Состав файлов внутри архивов совпадает примерно на 80%; SHA-256 различается. Требуется проверка версий.",
+      "confidence": 0.82,
+      "sha256": null,
+      "files": [
+        {
+          "id": "f_2b9ac62fa24c87d6",
+          "name": "BMS_v4.4.5.zip",
+          "rel_path": "BMS_v4.4.5.zip",
+          "project": "BMS",
+          "size": 586,
+          "sha256": "404f4289377e052d11d03ae6c266b8478ba28102ceb76c9b9b078fc6541c5190",
+          "kind": "archive"
+        },
+        {
+          "id": "f_02278d4c8625fa17",
+          "name": "BMS_v5.9.zip",
+          "rel_path": "BMS_v5.9.zip",
+          "project": "BMS",
+          "size": 704,
+          "sha256": "4b33414ce59947c060fe321da0aa577ddc2daadf37a5e798417bba426130e370",
+          "kind": "archive"
+        }
+      ],
+      "id": "dup-2"
+    }
+  ],
+  "unknown": [
+    {
+      "id": "f_3db2c4eab972510b",
+      "name": "corrupt.zip",
+      "rel_path": "corrupt.zip",
+      "size": 31,
+      "sha256": "0dbea607a190ad06482ffda407f2f389766da0ae2f613d972128d8b640334442",
+      "kind": "archive",
+      "ext": ".zip",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_78907f14915cf120",
+      "name": "empty.txt",
+      "rel_path": "empty.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "document",
+      "ext": ".txt",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_e39538e7f27a7bf5",
+      "name": "notes.txt",
+      "rel_path": "notes.txt",
+      "size": 77,
+      "sha256": "e573ebef71e253d54465e0fa02c15a050d8b9b7fe09dd872ec166e5712f31c64",
+      "kind": "document",
+      "ext": ".txt",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_639c4bda493c983b",
+      "name": "notes_backup.zip",
+      "rel_path": "notes_backup.zip",
+      "size": 259,
+      "sha256": "14680a59782dd48a66eef9568ae2994f2c406401b54f77d5d7e38648272f2f23",
+      "kind": "archive",
+      "ext": ".zip",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_d44c8dec471a99f0",
+      "name": "old_project.rar",
+      "rel_path": "old_project.rar",
+      "size": 16,
+      "sha256": "688ed7178b5047417f85547f97b1ee1f84aababb9947d8e4e3477334db91f584",
+      "kind": "archive",
+      "ext": ".rar",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_5d5025e815076a91",
+      "name": "suspicious_paths.zip",
+      "rel_path": "suspicious_paths.zip",
+      "size": 237,
+      "sha256": "810d7913aa20db5517746b16682429a72f3cf6e135fa5a267f314c2460885758",
+      "kind": "archive",
+      "ext": ".zip",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено.",
+        "Архив содержит подозрительные пути (Zip Slip) или превышает лимиты безопасности. Требуется ручная проверка."
+      ]
+    },
+    {
+      "id": "f_e0af80022faff57d",
+      "name": "photo_device_board.png",
+      "rel_path": "images/photo_device_board.png",
+      "size": 73,
+      "sha256": "20b592a629ca4bd4ac2df0fa6ba4f8924e836ed297922a062cd6c63beb4f8c08",
+      "kind": "image",
+      "ext": ".png",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_ae77cd946bcc9f4a",
+      "name": "screenshot_dashboard.png",
+      "rel_path": "images/screenshot_dashboard.png",
+      "size": 73,
+      "sha256": "c509193fae43fa4466f8f3f8f47329bbf1d4f00e1e88ecd54bfe2fbd534a3c28",
+      "kind": "image",
+      "ext": ".png",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_a205d7189eba486a",
+      "name": "копия_notes.txt",
+      "rel_path": "nested/deep/копия_notes.txt",
+      "size": 77,
+      "sha256": "e573ebef71e253d54465e0fa02c15a050d8b9b7fe09dd872ec166e5712f31c64",
+      "kind": "document",
+      "ext": ".txt",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    },
+    {
+      "id": "f_142589e4dae7c788",
+      "name": "файл с юникодом.txt",
+      "rel_path": "nested/deep/файл с юникодом.txt",
+      "size": 21,
+      "sha256": "4f67a852deac1c3b6c9ae8f99ce55b0b6cd4aa9d4692201acd510ffe6bd0643d",
+      "kind": "document",
+      "ext": ".txt",
+      "mtime": "2026-12-24T12:23:50+00:00",
+      "evidence": [
+        "Надёжных признаков известных проектов не найдено."
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "path": "corrupt.zip",
+      "stage": "archive",
+      "message": "Повреждённый или недоступный ZIP: File is not a zip file"
+    },
+    {
+      "path": "old_project.rar",
+      "stage": "archive",
+      "message": "Формат .rar не поддерживается в v1.0. Архив не распаковывался."
+    }
+  ],
+  "warnings": [
+    "old_project.rar: Поддержка RAR/7z/TAR запланирована как расширяемая и не входит в обязательные зависимости.",
+    "suspicious_paths.zip: Обнаружены подозрительные пути (Zip Slip). Распаковка запрещена, архив помечен для проверки."
+  ],
+  "notes": [
+    "Оригиналы не изменялись, не переименовывались и не перемещались.",
+    "ZIP-архивы не распаковывались на диск; код из архивов не запускался.",
+    "Сравнение версий выполнено по составу архивов (имена, размеры, CRC32), а не построчным сравнением кода.",
+    "Автоматическая отправка в GitHub в v1.0 отключена; подготовлены только рекомендации и план."
+  ],
+  "recommendations": [
+    "Проверить вручную 10 файл(ов) со статусом NEEDS_REVIEW: карточка проекта → содержимое → изменить принадлежность.",
+    "Разобрать 10 неизвестных файлов в разделе «Неизвестные файлы» и при необходимости назначить проект.",
+    "Точные дубликаты не удалять автоматически: они оставлены в ORIGINALS и были бы скопированы в INCOMING повторно только при вашем подтверждении.",
+    "Похожие архивы и тексты — вероятно разные версии. Сравните отчёт по версиям и выберите нужную версию вручную; самая большая версия не считается автоматически лучшей.",
+    "Архивы с подозрительными путями (Zip Slip) не распаковывать: suspicious_paths.zip",
+    "Проверить 1 файл(ов) с ошибками чтения/анализа: corrupt.zip",
+    "RAR/7z/TAR не поддерживаются в v1.0: они помечены как неподдерживаемые и не распаковывались. При необходимости конвертируйте их в ZIP вручную.",
+    "Перед подготовкой репозитория GitHub выберите проект и конкретную версию в GitHub Export Planner; автоматическая отправка в GitHub в v1.0 запрещена."
+  ],
+  "github_export_plans": [
+    {
+      "mode": "plan_only",
+      "github_write_allowed": false,
+      "project": "BMS",
+      "version": null,
+      "version_selection_required": true,
+      "available_versions": [
+        "5.9",
+        "4.4.5"
+      ],
+      "created_at": "2026-12-24T12:34:55+00:00",
+      "files_to_add": [
+        {
+          "rel_path": "images/bms_scheme_diagram.png",
+          "id": "f_f94b0fa989fdd15c",
+          "target_path": "images/bms_scheme_diagram.png",
+          "name": "bms_scheme_diagram.png",
+          "size": 73,
+          "sha256": "8b6ea24f2daa0b108497ede36e5d680a121a33029400352c544a0cafd57a023f",
+          "versions": [],
+          "action": "add",
+          "note": "Будет добавлен как новый файл; конфликты имён с целевым репозиторием проверяются на этапе GitHub Builder."
+        },
+        {
+          "rel_path": "images/logo_bms.png",
+          "id": "f_f589761073861ad7",
+          "target_path": "images/logo_bms.png",
+          "name": "logo_bms.png",
+          "size": 69,
+          "sha256": "6b2ae147e9897dd1ed9cc76204b4975b3628acfdb9a6b4218ba1afe46de9452b",
+          "versions": [],
+          "action": "add",
+          "note": "Будет добавлен как новый файл; конфликты имён с целевым репозиторием проверяются на этапе GitHub Builder."
+        }
+      ],
+      "files_to_replace": [],
+      "excluded": [
+        {
+          "rel_path": "BMS_v4.4.5.zip",
+          "name": "BMS_v4.4.5.zip",
+          "size": 586,
+          "reason": "архив: требуется ручная распаковка и проверка перед добавлением в репозиторий"
+        },
+        {
+          "rel_path": "BMS_v5.9.zip",
+          "name": "BMS_v5.9.zip",
+          "size": 704,
+          "reason": "архив: требуется ручная распаковка и проверка перед добавлением в репозиторий"
+        }
+      ],
+      "warnings": [
+        "Версия не выбрана. План показывает предварительный набор файлов проекта; перед импортом выберите конкретную версию вручную."
+      ],
+      "manifest": {
+        "project": "BMS",
+        "version": null,
+        "generated_at": "2026-12-24T12:34:55+00:00",
+        "mode": "plan_only",
+        "files": [
+          {
+            "path": "images/bms_scheme_diagram.png",
+            "source_rel_path": "images/bms_scheme_diagram.png",
+            "sha256": "8b6ea24f2daa0b108497ede36e5d680a121a33029400352c544a0cafd57a023f",
+            "size": 73
+          },
+          {
+            "path": "images/logo_bms.png",
+            "source_rel_path": "images/logo_bms.png",
+            "sha256": "6b2ae147e9897dd1ed9cc76204b4975b3628acfdb9a6b4218ba1afe46de9452b",
+            "size": 69
+          }
+        ],
+        "excluded_count": 2,
+        "versions_available": [
+          "5.9",
+          "4.4.5"
+        ]
+      },
+      "note": "Версия 1.0 не отправляет файлы в GitHub. Это предварительный план: выберите проект, версию и файлы, проверьте исключения и только затем используйте GitHub Builder."
+    },
+    {
+      "mode": "plan_only",
+      "github_write_allowed": false,
+      "project": "SMART_MIRROR",
+      "version": null,
+      "version_selection_required": true,
+      "available_versions": [],
+      "created_at": "2026-12-24T12:34:55+00:00",
+      "files_to_add": [
+        {
+          "rel_path": "smart_mirror/app.js",
+          "id": "f_f5cfc1ee5d5224af",
+          "target_path": "app.js",
+          "name": "app.js",
+          "size": 58,
+          "sha256": "1f1cbad43e73555dbf94b21cd93963a6e4c0b4a8790de3eb48601c99450a9758",
+          "versions": [],
+          "action": "add",
+          "note": "Будет добавлен как новый файл; конфликты имён с целевым репозиторием проверяются на этапе GitHub Builder."
+        },
+        {
+          "rel_path": "smart_mirror/index.html",
+          "id": "f_2f6b8677d2290e7c",
+          "target_path": "index.html",
+          "name": "index.html",
+          "size": 236,
+          "sha256": "12499356732e603bb012c7afbf46e77ac516f2172416f1aead8d4bb9b656757c",
+          "versions": [],
+          "action": "add",
+          "note": "Будет добавлен как новый файл; конфликты имён с целевым репозиторием проверяются на этапе GitHub Builder."
+        },
+        {
+          "rel_path": "smart_mirror/style.css",
+          "id": "f_b37e1b6353c5582b",
+          "target_path": "style.css",
+          "name": "style.css",
+          "size": 42,
+          "sha256": "f89c7055a765fd3b4921ac47e8ee1e096d9b589d07cb504a275af1d93aacfc2f",
+          "versions": [],
+          "action": "add",
+          "note": "Будет добавлен как новый файл; конфликты имён с целевым репозиторием проверяются на этапе GitHub Builder."
+        }
+      ],
+      "files_to_replace": [],
+      "excluded": [],
+      "warnings": [
+        "Версия не выбрана. План показывает предварительный набор файлов проекта; перед импортом выберите конкретную версию вручную."
+      ],
+      "manifest": {
+        "project": "SMART_MIRROR",
+        "version": null,
+        "generated_at": "2026-12-24T12:34:55+00:00",
+        "mode": "plan_only",
+        "files": [
+          {
+            "path": "app.js",
+            "source_rel_path": "smart_mirror/app.js",
+            "sha256": "1f1cbad43e73555dbf94b21cd93963a6e4c0b4a8790de3eb48601c99450a9758",
+            "size": 58
+          },
+          {
+            "path": "index.html",
+            "source_rel_path": "smart_mirror/index.html",
+            "sha256": "12499356732e603bb012c7afbf46e77ac516f2172416f1aead8d4bb9b656757c",
+            "size": 236
+          },
+          {
+            "path": "style.css",
+            "source_rel_path": "smart_mirror/style.css",
+            "sha256": "f89c7055a765fd3b4921ac47e8ee1e096d9b589d07cb504a275af1d93aacfc2f",
+            "size": 42
+          }
+        ],
+        "excluded_count": 0,
+        "versions_available": []
+      },
+      "note": "Версия 1.0 не отправляет файлы в GitHub. Это предварительный план: выберите проект, версию и файлы, проверьте исключения и только затем используйте GitHub Builder."
+    },
+    {
+      "mode": "plan_only",
+      "github_write_allowed": false,
+      "project": "THERMOSTAT",
+      "version": null,
+      "version_selection_required": true,
+      "available_versions": [
+        "1.2"
+      ],
+      "created_at": "2026-12-24T12:34:55+00:00",
+      "files_to_add": [],
+      "files_to_replace": [],
+      "excluded": [
+        {
+          "rel_path": "Thermostat_Ferroli_v1.2.zip",
+          "name": "Thermostat_Ferroli_v1.2.zip",
+          "size": 419,
+          "reason": "архив: требуется ручная распаковка и проверка перед добавлением в репозиторий"
+        }
+      ],
+      "warnings": [
+        "Версия не выбрана. План показывает предварительный набор файлов проекта; перед импортом выберите конкретную версию вручную."
+      ],
+      "manifest": {
+        "project": "THERMOSTAT",
+        "version": null,
+        "generated_at": "2026-12-24T12:34:55+00:00",
+        "mode": "plan_only",
+        "files": [],
+        "excluded_count": 1,
+        "versions_available": [
+          "1.2"
+        ]
+      },
+      "note": "Версия 1.0 не отправляет файлы в GitHub. Это предварительный план: выберите проект, версию и файлы, проверьте исключения и только затем используйте GitHub Builder."
+    }
+  ],
+  "incoming": {
+    "copied": false,
+    "notice": "Копии в INCOMING создаются только после отдельного подтверждения пользователя. В отчёте — только предварительный план распределения.",
+    "plan": [
+      {
+        "project": "BMS",
+        "files": 4,
+        "archives": 2,
+        "versions": [
+          "5.9",
+          "4.4.5"
+        ],
+        "review_required": false
+      },
+      {
+        "project": "SMART_MIRROR",
+        "files": 3,
+        "archives": 0,
+        "versions": [],
+        "review_required": false
+      },
+      {
+        "project": "THERMOSTAT",
+        "files": 1,
+        "archives": 1,
+        "versions": [
+          "1.2"
+        ],
+        "review_required": false
+      },
+      {
+        "project": "UNKNOWN",
+        "files": 10
+      }
+    ]
+  }
+}
