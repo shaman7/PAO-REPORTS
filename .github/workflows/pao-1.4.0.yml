@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: pao-1-4-0-project-intelligence
+  group: pao-1-4-1-source-scoped-incoming
   cancel-in-progress: true
 
 jobs:
