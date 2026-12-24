@@ -32,7 +32,7 @@
       <div class="panel"><h2>Проекты</h2><div class="table-wrap"><table><thead><tr><th>Проект</th><th>Статус</th><th>Решение</th></tr></thead><tbody>
       ${projects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.status)}</td><td><button class="btn small" data-project="${esc(p.name)}" data-excluded="${p.excluded?'1':'0'}">${p.excluded?'Вернуть':'Исключить'}</button></td></tr>`).join('')}
       </tbody></table></div></div>
-      <div class="panel"><div class="row-between"><h2>Файлы</h2><button class="btn primary" id="ws-export">Сформировать ZIP…</button></div>
+      <div class="panel"><div class="row-between"><h2>Файлы</h2><div class="row"><button class="btn" id="ws-versions">Рекомендации по версиям</button><button class="btn primary" id="ws-export">Сформировать ZIP…</button></div></div>
       <div class="table-wrap"><table><thead><tr><th>Файл</th><th>Проект</th><th>Размер</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
       ${files.map(f=>`<tr><td style="max-width:390px;word-break:break-all">${esc(f.rel_path)}</td><td>${esc(f.project)}</td><td>${Number(f.size||0).toLocaleString('ru-RU')}</td><td>${esc(f.status)}</td><td><select data-file="${esc(f.rel_path)}" class="input" style="min-width:145px">
         <option value="review" ${f.status==='review'?'selected':''}>На проверке</option>
@@ -57,6 +57,12 @@
     root.querySelectorAll('[data-file]').forEach(s=>s.addEventListener('change',async()=>{
       await api('/api/workspace/decision',{method:'PUT',body:JSON.stringify({scope:'file',key:s.dataset.file,status:s.value,excluded:s.value==='excluded',reason:'Решение пользователя'})}); await openWorkspace();
     }));
+    $('#ws-versions').addEventListener('click',async()=>{
+      try { const rec=await api('/api/workspace/version-recommendations?scan_id='+encodeURIComponent(scan.scan_id));
+        const lines=[]; (rec.projects||[]).forEach(p=>{lines.push(p.project); (p.versions||[]).forEach(v=>lines.push('  '+v.version+' — '+v.recommendation+': '+v.reason));});
+        alert((lines.join('\n')||'Версии не найдены')+'\n\nРекомендации не меняют состав автоматически.');
+      } catch(e) { alert(e.message); }
+    });
     $('#ws-export').addEventListener('click',async()=>{
       const count=state.counts.ready_files;
       if(!count) { alert('Нет файлов со статусом «Готово к экспорту».'); return; }
