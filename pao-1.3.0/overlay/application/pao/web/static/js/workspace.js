@@ -1,0 +1,65 @@
+/* PAO 1.3.0 — Export Workspace UI. All decisions remain local. */
+(() => {
+  const $ = (s, r=document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let state=null;
+  async function api(path, options={}) {
+    const res=await fetch(path,{headers:{'Content-Type':'application/json'},...options});
+    const data=await res.json();
+    if(!res.ok) throw new Error(data.detail || 'Ошибка API');
+    return data;
+  }
+  async function openWorkspace() {
+    const scan=window.PAO?.state?.scan;
+    if(!scan) { alert('Сначала выполните сканирование.'); return; }
+    state=await api('/api/workspace?scan_id='+encodeURIComponent(scan.scan_id));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view==='workspace'));
+    $('#view-title').textContent='Export Workspace';
+    $('#view-sub').textContent='Отдельная база решений и явный отбор содержимого экспорта';
+    const root=$('#view-root');
+    const projects=state.projects||[], files=state.files||[];
+    root.innerHTML=`
+      <div class="panel">
+        <div class="row-between"><h2>Рабочее пространство экспорта</h2><span class="tag accent">${state.counts.ready_files} готово</span></div>
+        <p class="small muted">${esc(state.notice)}</p>
+        <div class="row" style="flex-wrap:wrap">
+          <span class="tag">Проектов: ${projects.length}</span><span class="tag">Файлов: ${files.length}</span>
+          <span class="tag warn">Исключено проектов: ${state.counts.excluded_projects}</span>
+          <span class="tag warn">Исключено файлов: ${state.counts.excluded_files}</span>
+          <span class="tag accent">Размер: ${(state.counts.ready_bytes/1048576).toFixed(2)} MiB</span>
+        </div>
+      </div>
+      <div class="panel"><h2>Проекты</h2><div class="table-wrap"><table><thead><tr><th>Проект</th><th>Статус</th><th>Решение</th></tr></thead><tbody>
+      ${projects.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.status)}</td><td><button class="btn small" data-project="${esc(p.name)}" data-excluded="${p.excluded?'1':'0'}">${p.excluded?'Вернуть':'Исключить'}</button></td></tr>`).join('')}
+      </tbody></table></div></div>
+      <div class="panel"><div class="row-between"><h2>Файлы</h2><button class="btn primary" id="ws-export">Сформировать ZIP…</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Файл</th><th>Проект</th><th>Размер</th><th>Статус</th><th>Действие</th></tr></thead><tbody>
+      ${files.map(f=>`<tr><td style="max-width:390px;word-break:break-all">${esc(f.rel_path)}</td><td>${esc(f.project)}</td><td>${Number(f.size||0).toLocaleString('ru-RU')}</td><td>${esc(f.status)}</td><td><select data-file="${esc(f.rel_path)}" class="input" style="min-width:145px">
+        <option value="review" ${f.status==='review'?'selected':''}>На проверке</option>
+        <option value="ready" ${f.status==='ready'?'selected':''} ${f.excluded?'disabled':''}>Готово к экспорту</option>
+        <option value="excluded" ${f.file_excluded?'selected':''}>Исключено</option>
+      </select></td></tr>`).join('')}
+      </tbody></table></div><p class="small muted">Найденные файлы не экспортируются автоматически. Решения хранятся отдельно от результатов сканирования.</p></div>`;
+    root.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',async()=>{
+      await api('/api/workspace/decision',{method:'PUT',body:JSON.stringify({scope:'project',key:b.dataset.project,excluded:b.dataset.excluded!=='1',status:b.dataset.excluded==='1'?'review':'excluded',reason:'Решение пользователя'})}); await openWorkspace();
+    }));
+    root.querySelectorAll('[data-file]').forEach(s=>s.addEventListener('change',async()=>{
+      await api('/api/workspace/decision',{method:'PUT',body:JSON.stringify({scope:'file',key:s.dataset.file,status:s.value,excluded:s.value==='excluded',reason:'Решение пользователя'})}); await openWorkspace();
+    }));
+    $('#ws-export').addEventListener('click',async()=>{
+      const count=state.counts.ready_files;
+      if(!count) { alert('Нет файлов со статусом «Готово к экспорту».'); return; }
+      if(!confirm('Создать ZIP из '+count+' утверждённых файлов? Исходники не изменяются.')) return;
+      try { const result=await api('/api/workspace/export',{method:'POST',body:JSON.stringify({scan_id:scan.scan_id,confirmed:true})}); alert('Экспорт создан: '+result.archive+'\nФайлов: '+result.files+'\nРазмер: '+result.bytes+' байт'); }
+      catch(e) { alert(e.message); }
+    });
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    const sidebar=$('.sidebar');
+    if(!sidebar) return;
+    const btn=document.createElement('button'); btn.className='nav-btn'; btn.dataset.view='workspace'; btn.textContent='⇧ Export Workspace';
+    btn.addEventListener('click',()=>openWorkspace().catch(e=>alert(e.message)));
+    const anchor=$('[data-view="projects"]',sidebar);
+    if(anchor) anchor.after(btn); else sidebar.append(btn);
+  });
+})();
