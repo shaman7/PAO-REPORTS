@@ -42,6 +42,7 @@ GitHub Actions [run #117](https://github.com/shaman7/PAO-REPORTS/actions/runs/51
 - Размер: 148072 байта.
 - Содержимое: 86 файлов, включая оба запускателя, README, CHANGELOG, отчёты-примеры и SHA256SUMS.
 - ZIP integrity: проверка архива прошла.
+- Локальный smoke test в Linux: сервер стартовал; `/`, `/api/health`, `/api/state`, `/api/progress` вернули HTTP 200; `/api/health` сообщил версию `1.1.0-dev`.
 - Служебные `__pycache__`, `.pyc`, `.pytest_cache` в повторной сборке отсутствуют.
 - SHA-256: `a8605ad396d8d6e9a2862fc357d692a84c9e9d9a201191879ba724e123344ed1`.
 - Артефакт доступен в [GitHub Actions run #117](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609434718), хранение артефакта — 30 дней.
