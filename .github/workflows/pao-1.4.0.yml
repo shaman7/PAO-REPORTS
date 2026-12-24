@@ -58,7 +58,7 @@ jobs:
               html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
               index.write_text(html, encoding="utf-8")
           if 'src="/static/js/intelligence.js"' not in html:
-              html = html.replace("</body>", '<script src="/static/js/intelligence.js"></script>\\n</body>')
+              html = html.replace("</body>", '<script src="/static/js/intelligence.js"></script>\n</body>')
               index.write_text(html, encoding="utf-8")
           init_file = Path("pao-1.4.0/application/pao/__init__.py")
           init_text = init_file.read_text(encoding="utf-8")
