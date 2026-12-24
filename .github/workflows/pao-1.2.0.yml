@@ -94,10 +94,9 @@ jobs:
         run: |
           mkdir -p pao-1.2.0/application
           cp -a pao-1.1.0/application/. pao-1.2.0/application/
-          cd pao-1.2.0/application
-          base64 -d ../patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
-          git apply --check /tmp/pao-1.2.0.patch
-          git apply /tmp/pao-1.2.0.patch
+          base64 -d pao-1.2.0/patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
+          git apply --check --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
+          git apply --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
       - name: Install runtime dependencies
         working-directory: pao-1.2.0/application
         run: python -m pip install -r requirements.txt
