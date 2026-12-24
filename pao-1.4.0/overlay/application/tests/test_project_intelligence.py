@@ -54,3 +54,30 @@ def test_binary_and_large_files_do_not_get_text_diff(tmp_path: Path) -> None:
     result = compare_file_sets(old, new)
     assert result["changed"][0]["change_kind"] == "binary_or_large"
     assert result["changed"][0]["diff_available"] is False
+
+
+def test_zip_diff_rejects_zip_slip_paths(tmp_path: Path) -> None:
+    import zipfile
+    from pao.version_analyzer.file_diff import compare_zip_archives
+    old, new = tmp_path / "old.zip", tmp_path / "new.zip"
+    with zipfile.ZipFile(old, "w") as z:
+        z.writestr("../escape.txt", "unsafe")
+    with zipfile.ZipFile(new, "w") as z:
+        z.writestr("safe.txt", "safe")
+    import pytest
+    with pytest.raises(ValueError, match="Подозрительный путь"):
+        compare_zip_archives(old, new)
+
+
+def test_zip_diff_rejects_duplicate_member_names(tmp_path: Path) -> None:
+    import zipfile
+    import pytest
+    from pao.version_analyzer.file_diff import compare_zip_archives
+    old, new = tmp_path / "old.zip", tmp_path / "new.zip"
+    with zipfile.ZipFile(old, "w") as z:
+        z.writestr("same.txt", "one")
+        z.writestr("same.txt", "two")
+    with zipfile.ZipFile(new, "w") as z:
+        z.writestr("same.txt", "safe")
+    with pytest.raises(ValueError, match="Повторяющееся имя"):
+        compare_zip_archives(old, new)
