@@ -39,7 +39,7 @@ def test_projects_endpoint_returns_source_scoped_ids(tmp_path: Path):
     assert response.status_code == 200
     body = response.json()
     assert body["source_id"].startswith("src_")
-    assert body["projects"][0]["identity"]["project_id"].startswith("prj_")
+    assert body["projects"][0]["project_id"].startswith("prj_")
 
 
 def test_compare_endpoint_compares_zip_without_extraction(tmp_path: Path):
