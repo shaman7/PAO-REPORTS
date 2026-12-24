@@ -8,6 +8,10 @@ on:
       - ".github/workflows/pao-quality-guards.yml"
   workflow_dispatch:
 
+concurrency:
+  group: pao-1-1-0-quality-guards
+  cancel-in-progress: true
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
