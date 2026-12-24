@@ -87,13 +87,13 @@ def test_project_decisions_are_source_scoped_and_listed(tmp_path: Path):
     project = projects["projects"][0]
     response = client.put("/api/intelligence/decision", json={
         "scope": "project", "identity_id": project["project_id"],
-        "project_name": "Demo", "excluded": True, "reason": "не входит в рабочий набор"
+        "project_name": "Demo", "label": "Demo", "excluded": True, "reason": "не входит в рабочий набор"
     })
     assert response.status_code == 200
     assert response.json()["excluded"] == 1
     excluded = client.get("/api/intelligence/excluded").json()
     assert len(excluded["items"]) == 1
-    assert excluded["items"][0]["label"] == ""
+    assert excluded["items"][0]["label"] == "Demo"
     refreshed = client.get("/api/intelligence/projects").json()
     assert refreshed["projects"][0]["excluded"] is True
 
