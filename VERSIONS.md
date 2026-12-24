@@ -11,7 +11,7 @@
 | 1.3.0-dev | Export Workspace, исключения проектов/файлов, статусы проверки, allow-list и ZIP manifest | `pao-1.3.0/overlay/application/` | Последовательный overlay к 1.2.0 |
 | 1.4.0-dev | Project Intelligence, SOURCE-scoped identity, SHA-256/text/AST/ZIP comparison, решения и UI | `pao-1.4.0/overlay/application/` | Реализация проверена; PR #4 закрыт без merge |
 | 1.4.1-dev | SOURCE-scoped Export Workspace/INCOMING, актуальный пересчёт плана, защита от неоднозначных путей, отдельное хранилище статусов | `pao-1.4.0/overlay/application/pao/web/workspace.py`, `workspace.js` и integration tests | Реализация входит в цепочку 1.5.0; PR #6 Draft |
-| 1.5.0-dev | Согласование версии, интеграция всех слоёв, единая сборка, ZIP, SHA-256 и BUILD_MANIFEST | `.github/workflows/pao-1.4.0.yml`, `pao-1.5.0/`, `releases/PAO-1.5.0-dev/` | Текущая интеграционная ветка; PR #7 Draft |
+| 1.5.0-dev | Согласование версии, интеграция всех слоёв, единая сборка, ZIP, SHA-256 и BUILD_MANIFEST | `.github/workflows/pao-1.5.0.yml`, `pao-1.5.0/`, `releases/PAO-1.5.0-dev/` | Текущая интеграционная ветка; PR #7 Draft |
 
 ## Как собирается приложение
 
