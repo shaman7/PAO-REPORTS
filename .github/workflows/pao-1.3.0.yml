@@ -59,7 +59,7 @@ jobs:
           )
           source = source.replace(
               "incoming = incoming_plan(data)",
-              "from pao.web.workspace import filter_scan_for_incoming\nincoming = incoming_plan(filter_scan_for_incoming(request, data))"
+              "from pao.web.workspace import filter_scan_for_incoming\n            incoming = incoming_plan(filter_scan_for_incoming(request, data))"
           )
           source = source.replace(
               "def incoming_create(payload: dict[str, Any] = Body(...))",
@@ -71,6 +71,12 @@ jobs:
           )
           if "incoming_with_exclusions(service, request" not in source:
               raise SystemExit("Cannot patch incoming endpoint to honor exclusions")
+          if "def incoming_plan_view(request: Request" not in source:
+              raise SystemExit("INCOMING plan request parameter was not added")
+          if "def incoming_create(request: Request" not in source:
+              raise SystemExit("INCOMING create request parameter was not added")
+          if "incoming = incoming_plan(filter_scan_for_incoming(request, data))" not in source:
+              raise SystemExit("INCOMING plan exclusions were not applied")
           app.write_text(source, encoding="utf-8")
           PY
           cp pao-1.3.0/README_RU.md pao-1.3.0/application/README_RU.md
