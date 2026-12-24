@@ -4,12 +4,15 @@ on:
   push:
     branches: [work/pao-1.4.0-project-intelligence, work/pao-1.4.1-source-scoped-incoming, work/pao-1.5.0-version-adaptation]
     paths:
-      - "pao-1.4.0/**"
+      - "pao-1.1.0/application/**"
       - "pao-1.2.0/**"
       - "pao-1.3.0/overlay/**"
-      - "pao-1.1.0/application/**"
+      - "pao-1.4.0/**"
+      - "pao-1.4.1/**"
+      - "pao-1.5.0/**"
       - ".github/workflows/pao-1.4.0.yml"
       - "README.md"
+      - "VERSIONS.md"
       - "CHANGELOG.md"
       - "VERSION"
       - "releases/**"
@@ -55,38 +58,37 @@ jobs:
           import re
           app = Path("pao-1.4.0/application/pao/web/app.py")
           source = app.read_text(encoding="utf-8")
-          anchor = "    return app\n\n\ndef serve("
+          anchor = "    return app\\n\\n\\ndef serve("
           if "app.include_router(workspace_router)" not in source:
               if anchor not in source:
                   raise SystemExit("Cannot integrate workspace router: app.py anchor missing")
-              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\n    app.include_router(workspace_router)\n    from pao.project_intelligence.api import router as intelligence_router\n    app.include_router(intelligence_router)\n\n" + anchor)
+              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\\n    app.include_router(workspace_router)\\n    from pao.project_intelligence.api import router as intelligence_router\\n    app.include_router(intelligence_router)\\n\\n" + anchor)
               app.write_text(source, encoding="utf-8")
           index = Path("pao-1.4.0/application/pao/web/static/index.html")
           html = index.read_text(encoding="utf-8")
           if 'src="/static/js/workspace.js"' not in html:
-              html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
+              html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\\n</body>')
               index.write_text(html, encoding="utf-8")
           if 'src="/static/js/intelligence.js"' not in html:
-              html = html.replace("</body>", '<script src="/static/js/intelligence.js"></script>\n</body>')
+              html = html.replace("</body>", '<script src="/static/js/intelligence.js"></script>\\n</body>')
               index.write_text(html, encoding="utf-8")
           init_file = Path("pao-1.4.0/application/pao/__init__.py")
           init_text = init_file.read_text(encoding="utf-8")
-          init_file.write_text(re.sub(r'__version__\s*=\s*"[^"]+"', '__version__ = "1.5.0"', init_text), encoding="utf-8")
+          init_file.write_text(re.sub(r'__version__\\s*=\\s*"[^"]+"', '__version__ = "1.5.0"', init_text), encoding="utf-8")
           smoke = Path("pao-1.4.0/application/tests/runtime_smoke.py")
           smoke_text = smoke.read_text(encoding="utf-8")
-          smoke.write_text(re.sub(r'health.get\("version"\) != "[^"]+"', 'health.get("version") != "1.5.0"', smoke_text), encoding="utf-8")
+          smoke.write_text(re.sub(r'health.get\\("version"\\) != "[^"]+"', 'health.get("version") != "1.5.0"', smoke_text), encoding="utf-8")
           html = index.read_text(encoding="utf-8")
-          html = re.sub(r"v\d+\.\d+\.\d+(?:-dev)?", "v1.5.0", html)
+          html = re.sub(r"v\\d+\\.\\d+\\.\\d+(?:-dev)?", "v1.5.0", html)
           index.write_text(html, encoding="utf-8")
-          Path("pao-1.4.0/application/VERSION").write_text("1.5.0\n", encoding="utf-8")
+          Path("pao-1.4.0/application/VERSION").write_text("1.5.0\\n", encoding="utf-8")
           PY
-          # Переписываем оба INCOMING endpoint целиком, чтобы исключения применялись без изменения остальных API.
           python - <<'PY'
           from pathlib import Path
           import re
           app = Path("pao-1.4.0/application/pao/web/app.py")
           source = app.read_text(encoding="utf-8")
-          plan_pattern = r'    @app.get\("/api/incoming/plan"\)\n    def incoming_plan_view\([^\n]*\).*?(?=    @app.post\("/api/incoming"\))'
+          plan_pattern = r'    @app.get\("/api/incoming/plan"\)\\n    def incoming_plan_view\([^\\n]*\).*?(?=    @app.post\("/api/incoming"\))'
           plan_replacement = '''    @app.get("/api/incoming/plan")
               def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
                   data = scan_or_404(scan_id)
@@ -95,25 +97,25 @@ jobs:
                   # Always rebuild the plan from the current source-scoped decisions.
                   # A cached plan may predate a user's latest exclusion or restore action.
                   return incoming_plan(filter_scan_for_incoming(request, data))
-          
+
           '''
           source, plan_count = re.subn(plan_pattern, plan_replacement, source, count=1, flags=re.S)
-          create_pattern = r'    @app.post\("/api/incoming"\)\n    def incoming_create\([^\n]*\).*?(?=    @app\.)'
+          create_pattern = r'    @app.post\("/api/incoming"\)\\n    def incoming_create\([^\\n]*\).*?(?=    @app\.)'
           create_replacement = '''    @app.post("/api/incoming")
               def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
                   confirmed = payload.get("confirmed") is True
                   from pao.web.workspace import incoming_with_exclusions
                   return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
-          
+
           '''
           source, create_count = re.subn(create_pattern, create_replacement, source, count=1, flags=re.S)
           if plan_count != 1 or create_count != 1:
               raise SystemExit(f"INCOMING endpoint integration failed: plan={plan_count}, create={create_count}")
           app.write_text(source, encoding="utf-8")
           PY
-          cp pao-1.4.0/README_RU.md pao-1.4.0/application/README_RU.md
-          cp pao-1.4.0/CHANGELOG.md pao-1.4.0/application/CHANGELOG.md
-          printf '1.5.0\n' > pao-1.4.0/application/VERSION
+          cp pao-1.5.0/README_RU.md pao-1.4.0/application/README_RU.md
+          cp pao-1.5.0/CHANGELOG.md pao-1.4.0/application/CHANGELOG.md
+          printf '1.5.0\\n' > pao-1.4.0/application/VERSION
       - name: Install dependencies
         working-directory: pao-1.4.0/application
         run: python -m pip install -r requirements.txt -r requirements-dev.txt httpx
@@ -140,7 +142,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ../build
-          find . -type d \( -name "__pycache__" -o -name ".pytest_cache" -o -name ".venv" -o -name "pao_data" \) -prune -exec rm -rf {} +
+          find . -type d \\( -name "__pycache__" -o -name ".pytest_cache" -o -name ".venv" -o -name "pao_data" \\) -prune -exec rm -rf {} +
           python - <<'PY'
           import hashlib, json
           from pathlib import Path
@@ -149,8 +151,8 @@ jobs:
               if p.is_file() and p.name not in {'SHA256SUMS.txt','BUILD_MANIFEST.json'}:
                   b=p.read_bytes()
                   files.append({'path':p.as_posix(),'size':len(b),'sha256':hashlib.sha256(b).hexdigest()})
-          Path('BUILD_MANIFEST.json').write_text(json.dumps({'version':'1.5.0','files':files},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-          Path('SHA256SUMS.txt').write_text(''.join(f"{x['sha256']}  {x['path']}\n" for x in files),encoding='utf-8')
+          Path('BUILD_MANIFEST.json').write_text(json.dumps({'version':'1.5.0','files':files},ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+          Path('SHA256SUMS.txt').write_text(''.join(f"{x['sha256']}  {x['path']}\\n" for x in files),encoding='utf-8')
           PY
           python - <<'PY'
           from pathlib import Path
@@ -194,13 +196,12 @@ jobs:
             pao-1.4.0/build/PAO-1.5.0.zip.sha256
           if-no-files-found: error
           retention-days: 30
-
   runtime-smoke:
+    needs: quality-and-build
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-15, windows-latest]
-    timeout-minutes: 10
+        os: [ubuntu-latest, windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -229,63 +230,67 @@ jobs:
           import re
           app = Path("pao-1.4.0/application/pao/web/app.py")
           source = app.read_text(encoding="utf-8")
-          anchor = "    return app\n\n\ndef serve("
+          anchor = "    return app\\n\\n\\ndef serve("
           if "app.include_router(workspace_router)" not in source:
               if anchor not in source:
                   raise SystemExit("Cannot integrate workspace router: app.py anchor missing")
-              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\n    app.include_router(workspace_router)\n\n" + anchor)
+              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\\n    app.include_router(workspace_router)\\n    from pao.project_intelligence.api import router as intelligence_router\\n    app.include_router(intelligence_router)\\n\\n" + anchor)
               app.write_text(source, encoding="utf-8")
           index = Path("pao-1.4.0/application/pao/web/static/index.html")
           html = index.read_text(encoding="utf-8")
           if 'src="/static/js/workspace.js"' not in html:
-              html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
+              html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\\n</body>')
+              index.write_text(html, encoding="utf-8")
+          if 'src="/static/js/intelligence.js"' not in html:
+              html = html.replace("</body>", '<script src="/static/js/intelligence.js"></script>\\n</body>')
               index.write_text(html, encoding="utf-8")
           init_file = Path("pao-1.4.0/application/pao/__init__.py")
           init_text = init_file.read_text(encoding="utf-8")
-          init_file.write_text(re.sub(r'__version__\s*=\s*"[^"]+"', '__version__ = "1.5.0"', init_text), encoding="utf-8")
+          init_file.write_text(re.sub(r'__version__\\s*=\\s*"[^"]+"', '__version__ = "1.5.0"', init_text), encoding="utf-8")
           smoke = Path("pao-1.4.0/application/tests/runtime_smoke.py")
           smoke_text = smoke.read_text(encoding="utf-8")
-          smoke.write_text(re.sub(r'health.get\("version"\) != "[^"]+"', 'health.get("version") != "1.5.0"', smoke_text), encoding="utf-8")
+          smoke.write_text(re.sub(r'health.get\\("version"\\) != "[^"]+"', 'health.get("version") != "1.5.0"', smoke_text), encoding="utf-8")
           html = index.read_text(encoding="utf-8")
-          html = re.sub(r"v\d+\.\d+\.\d+(?:-dev)?", "v1.5.0", html)
+          html = re.sub(r"v\\d+\\.\\d+\\.\\d+(?:-dev)?", "v1.5.0", html)
           index.write_text(html, encoding="utf-8")
-          Path("pao-1.4.0/application/VERSION").write_text("1.5.0\n", encoding="utf-8")
+          Path("pao-1.4.0/application/VERSION").write_text("1.5.0\\n", encoding="utf-8")
           PY
-          # Переписываем оба INCOMING endpoint целиком, чтобы исключения применялись без изменения остальных API.
           python - <<'PY'
           from pathlib import Path
           import re
           app = Path("pao-1.4.0/application/pao/web/app.py")
           source = app.read_text(encoding="utf-8")
-          plan_pattern = r'    @app.get\("/api/incoming/plan"\)\n    def incoming_plan_view\([^\n]*\).*?(?=    @app.post\("/api/incoming"\))'
+          plan_pattern = r'    @app.get\("/api/incoming/plan"\)\\n    def incoming_plan_view\([^\\n]*\).*?(?=    @app.post\("/api/incoming"\))'
           plan_replacement = '''    @app.get("/api/incoming/plan")
               def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
                   data = scan_or_404(scan_id)
                   from pao.core.incoming import incoming_plan
                   from pao.web.workspace import filter_scan_for_incoming
-                  incoming = data.get("incoming") or {}
-                  if not incoming or "projects" not in incoming:
-                      incoming = incoming_plan(filter_scan_for_incoming(request, data))
-                  return incoming
-          
+                  # Always rebuild the plan from the current source-scoped decisions.
+                  # A cached plan may predate a user's latest exclusion or restore action.
+                  return incoming_plan(filter_scan_for_incoming(request, data))
+
           '''
           source, plan_count = re.subn(plan_pattern, plan_replacement, source, count=1, flags=re.S)
-          create_pattern = r'    @app.post\("/api/incoming"\)\n    def incoming_create\([^\n]*\).*?(?=    @app\.)'
+          create_pattern = r'    @app.post\("/api/incoming"\)\\n    def incoming_create\([^\\n]*\).*?(?=    @app\.)'
           create_replacement = '''    @app.post("/api/incoming")
               def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
                   confirmed = payload.get("confirmed") is True
                   from pao.web.workspace import incoming_with_exclusions
                   return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
-          
+
           '''
           source, create_count = re.subn(create_pattern, create_replacement, source, count=1, flags=re.S)
           if plan_count != 1 or create_count != 1:
               raise SystemExit(f"INCOMING endpoint integration failed: plan={plan_count}, create={create_count}")
           app.write_text(source, encoding="utf-8")
           PY
+          cp pao-1.5.0/README_RU.md pao-1.4.0/application/README_RU.md
+          cp pao-1.5.0/CHANGELOG.md pao-1.4.0/application/CHANGELOG.md
+          printf '1.5.0\\n' > pao-1.4.0/application/VERSION
       - name: Install runtime dependencies
         working-directory: pao-1.4.0/application
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install -r requirements.txt httpx
       - name: Runtime smoke
         working-directory: pao-1.4.0/application
         run: python tests/runtime_smoke.py
