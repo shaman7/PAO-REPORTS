@@ -83,10 +83,9 @@ jobs:
                   data = scan_or_404(scan_id)
                   from pao.core.incoming import incoming_plan
                   from pao.web.workspace import filter_scan_for_incoming
-                  incoming = data.get("incoming") or {}
-                  if not incoming or "projects" not in incoming:
-                      incoming = incoming_plan(filter_scan_for_incoming(request, data))
-                  return incoming
+                  # Always rebuild the plan from the current source-scoped decisions.
+                  # A cached plan may predate a user's latest exclusion or restore action.
+                  return incoming_plan(filter_scan_for_incoming(request, data))
           
           '''
           source, plan_count = re.subn(plan_pattern, plan_replacement, source, count=1, flags=re.S)
