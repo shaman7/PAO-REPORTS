@@ -157,6 +157,57 @@ def update_decision(request: Request, payload: dict[str,Any] = Body(...)):
     finally: conn.close()
 
 
+@router.get("/version-recommendations")
+def version_recommendations(request: Request, scan_id: str | None = None, mode: str = "smart", last_n: int = 2):
+    """Локальная эвристика отбора версий; ничего не исключает и не удаляет."""
+    from pao.version_analyzer.analyzer import version_sort_key
+    import re
+    data=_scan(request,scan_id)
+    groups={}
+    for item in data.get("versions",[]):
+        project=str(item.get("project","UNKNOWN"))
+        version=str(item.get("version","")).strip()
+        if not version: continue
+        groups.setdefault(project,[]).append(item)
+    feature=re.compile(r"(ble|bluetooth|mqtt|gps|bms|canbus|can[-_ ]?bus|ota|display|protocol|sensor|security|firmware|hardware)",re.I)
+    result=[]
+    for project,items in sorted(groups.items()):
+        unique={}
+        for item in items:
+            key=(str(item.get("version","")),str(item.get("rel_path") or item.get("name") or ""))
+            unique[key]=item
+        versions=sorted(unique.values(),key=lambda x:version_sort_key(str(x.get("version",""))))
+        keep_n=max(1,min(int(last_n or 2),20))
+        default_keep={id(x) for x in (versions[-keep_n:] if mode in {"smart","last_n"} else [])}
+        project_comps=[x for x in data.get("comparisons",[]) if x.get("project")==project]
+        diff_paths=[]
+        for comp in project_comps:
+            for field in ("added","removed","changed","structure_added","structure_removed"):
+                for value in comp.get(field,[]) or []:
+                    diff_paths.append(str(value.get("name") or value.get("rel_path") or value) if isinstance(value,dict) else str(value))
+        significant=sorted({p for p in diff_paths if feature.search(p)})
+        rows=[]
+        for item in versions:
+            is_default=id(item) in default_keep
+            path=str(item.get("rel_path") or item.get("name") or "")
+            path_signals=[p for p in significant if Path(p).name.lower() in path.lower() or Path(path).name.lower() in p.lower()]
+            if is_default:
+                recommendation="keep"
+                reason="Одна из последних версий по числовой сортировке."
+            elif path_signals or (significant and len(versions)>keep_n):
+                recommendation="manual_review"
+                reason="В сравнении обнаружены потенциально важные изменения: "+", ".join((path_signals or significant)[:8])
+            else:
+                recommendation="not_selected_by_default"
+                reason="Старая версия без выявленных эвристикой уникальных признаков; не удаляется."
+            rows.append({"version":item.get("version"),"rel_path":item.get("rel_path"),"name":item.get("name"),
+                         "recommendation":recommendation,"reason":reason})
+        result.append({"project":project,"versions":rows,"significant_paths":significant[:50],
+                       "method":"Локальная эвристика по номерам версий и путям изменений. Это не семантический анализ кода; сомнительные случаи требуют ручной проверки."})
+    return {"scan_id":data.get("scan_id"),"mode":mode,"last_n":last_n,"projects":result,
+            "notice":"Рекомендации не изменяют статусы, не удаляют и не исключают версии автоматически."}
+
+
 @router.get("/history")
 def decision_history(request: Request, scope: str = "", key: str = ""):
     conn=_connect(_db(request))
