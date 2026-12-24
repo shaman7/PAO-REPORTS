@@ -6,12 +6,13 @@ on:
     paths:
       - "pao-1.4.0/**"
       - "pao-1.2.0/**"
+      - "pao-1.3.0/overlay/**"
       - "pao-1.1.0/application/**"
       - ".github/workflows/pao-1.4.0.yml"
   workflow_dispatch:
 
 concurrency:
-  group: pao-1-3-0-export-workspace-final
+  group: pao-1-4-0-project-intelligence
   cancel-in-progress: true
 
 jobs:
@@ -44,7 +45,7 @@ jobs:
           if "app.include_router(workspace_router)" not in source:
               if anchor not in source:
                   raise SystemExit("Cannot integrate workspace router: app.py anchor missing")
-              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\n    app.include_router(workspace_router)\n\n" + anchor)
+              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\n    app.include_router(workspace_router)\n    from pao.project_intelligence.api import router as intelligence_router\n    app.include_router(intelligence_router)\n\n" + anchor)
               app.write_text(source, encoding="utf-8")
           index = Path("pao-1.4.0/application/pao/web/static/index.html")
           html = index.read_text(encoding="utf-8")
