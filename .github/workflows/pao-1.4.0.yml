@@ -10,7 +10,7 @@ on:
       - "pao-1.1.0/application/**"
       - "pao-1.4.1/**"
       - "pao-1.5.0/**"
-      - ".github/workflows/pao-1.5.0.yml"
+      - ".github/workflows/pao-1.4.0.yml"
       - "README.md"
       - "VERSIONS.md"
       - "CHANGELOG.md"
