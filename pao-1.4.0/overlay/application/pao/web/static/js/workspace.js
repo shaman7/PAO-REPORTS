@@ -71,7 +71,7 @@
         }
       } catch(e) { body.textContent=e.message; body.style.padding='16px'; }
     }));
-    root.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',async()=>{
+    root.querySelectorAll('button[data-project]').forEach(b=>b.addEventListener('click',async()=>{
       await api('/api/workspace/decision',{method:'PUT',body:JSON.stringify({scan_id:scan.scan_id,scope:'project',key:b.dataset.project,project_name:b.dataset.project,excluded:b.dataset.excluded!=='1',status:b.dataset.excluded==='1'?'review':'excluded',reason:'Решение пользователя'})}); await openWorkspace();
     }));
     root.querySelectorAll('[data-file]').forEach(s=>s.addEventListener('change',async()=>{
