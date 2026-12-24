@@ -95,6 +95,13 @@ def extract_versions(
             }
 
     for line in lines:
+        # Canonical VERSION/CHANGELOG evidence was already recorded above.
+        # Do not emit the same heading a second time under a generic text source.
+        if lower_name.startswith("changelog") and CHANGELOG_HEADING_RE.match(line):
+            continue
+        if (lower_name.startswith("version") and SEMVER_RE.search(line)
+                and not _excluded_line(line)):
+            continue
         if _excluded_line(line) or not VERSION_CONTEXT_RE.search(line):
             continue
         for match in SEMVER_RE.finditer(line):
