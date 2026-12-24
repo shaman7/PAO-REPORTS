@@ -1,0 +1,23 @@
+name: PAO 1.1.0 quality guards
+
+on:
+  push:
+    branches: [work/pao-1.1.0-quality-fixes]
+    paths:
+      - "pao-1.1.0/**"
+      - ".github/workflows/pao-quality-guards.yml"
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pao-1.1.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run quality guard tests
+        run: python -m unittest discover -s tests -v
