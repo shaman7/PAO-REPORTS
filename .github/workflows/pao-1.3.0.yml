@@ -49,6 +49,7 @@ jobs:
           if 'src="/static/js/workspace.js"' not in html:
               html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
               index.write_text(html, encoding="utf-8")
+          PY
           # Учитываем исключения также в старом INCOMING API, не затирая код 1.2.0.
           python - <<'PY'
           from pathlib import Path
@@ -172,6 +173,7 @@ jobs:
           if 'src="/static/js/workspace.js"' not in html:
               html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
               index.write_text(html, encoding="utf-8")
+          PY
           # Учитываем исключения также в старом INCOMING API, не затирая код 1.2.0.
           python - <<'PY'
           from pathlib import Path
