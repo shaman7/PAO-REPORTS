@@ -69,25 +69,25 @@ jobs:
           source = app.read_text(encoding="utf-8")
           plan_pattern = r'    @app.get\("/api/incoming/plan"\)\n    def incoming_plan_view\([^\n]*\).*?(?=    @app.post\("/api/incoming"\))'
           plan_replacement = '''    @app.get("/api/incoming/plan")
-    def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
-        data = scan_or_404(scan_id)
-        from pao.core.incoming import incoming_plan
-        from pao.web.workspace import filter_scan_for_incoming
-        incoming = data.get("incoming") or {}
-        if not incoming or "projects" not in incoming:
-            incoming = incoming_plan(filter_scan_for_incoming(request, data))
-        return incoming
-
-'''
+              def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
+                  data = scan_or_404(scan_id)
+                  from pao.core.incoming import incoming_plan
+                  from pao.web.workspace import filter_scan_for_incoming
+                  incoming = data.get("incoming") or {}
+                  if not incoming or "projects" not in incoming:
+                      incoming = incoming_plan(filter_scan_for_incoming(request, data))
+                  return incoming
+          
+          '''
           source, plan_count = re.subn(plan_pattern, plan_replacement, source, count=1, flags=re.S)
           create_pattern = r'    @app.post\("/api/incoming"\)\n    def incoming_create\([^\n]*\).*?(?=    @app\.)'
           create_replacement = '''    @app.post("/api/incoming")
-    def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
-        confirmed = payload.get("confirmed") is True
-        from pao.web.workspace import incoming_with_exclusions
-        return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
-
-'''
+              def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+                  confirmed = payload.get("confirmed") is True
+                  from pao.web.workspace import incoming_with_exclusions
+                  return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
+          
+          '''
           source, create_count = re.subn(create_pattern, create_replacement, source, count=1, flags=re.S)
           if plan_count != 1 or create_count != 1:
               raise SystemExit(f"INCOMING endpoint integration failed: plan={plan_count}, create={create_count}")
@@ -205,25 +205,25 @@ jobs:
           source = app.read_text(encoding="utf-8")
           plan_pattern = r'    @app.get\("/api/incoming/plan"\)\n    def incoming_plan_view\([^\n]*\).*?(?=    @app.post\("/api/incoming"\))'
           plan_replacement = '''    @app.get("/api/incoming/plan")
-    def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
-        data = scan_or_404(scan_id)
-        from pao.core.incoming import incoming_plan
-        from pao.web.workspace import filter_scan_for_incoming
-        incoming = data.get("incoming") or {}
-        if not incoming or "projects" not in incoming:
-            incoming = incoming_plan(filter_scan_for_incoming(request, data))
-        return incoming
-
-'''
+              def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
+                  data = scan_or_404(scan_id)
+                  from pao.core.incoming import incoming_plan
+                  from pao.web.workspace import filter_scan_for_incoming
+                  incoming = data.get("incoming") or {}
+                  if not incoming or "projects" not in incoming:
+                      incoming = incoming_plan(filter_scan_for_incoming(request, data))
+                  return incoming
+          
+          '''
           source, plan_count = re.subn(plan_pattern, plan_replacement, source, count=1, flags=re.S)
           create_pattern = r'    @app.post\("/api/incoming"\)\n    def incoming_create\([^\n]*\).*?(?=    @app\.)'
           create_replacement = '''    @app.post("/api/incoming")
-    def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
-        confirmed = payload.get("confirmed") is True
-        from pao.web.workspace import incoming_with_exclusions
-        return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
-
-'''
+              def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+                  confirmed = payload.get("confirmed") is True
+                  from pao.web.workspace import incoming_with_exclusions
+                  return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
+          
+          '''
           source, create_count = re.subn(create_pattern, create_replacement, source, count=1, flags=re.S)
           if plan_count != 1 or create_count != 1:
               raise SystemExit(f"INCOMING endpoint integration failed: plan={plan_count}, create={create_count}")
