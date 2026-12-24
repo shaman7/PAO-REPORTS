@@ -132,7 +132,7 @@ def test_legacy_exclusion_is_not_applied_and_ready_status_survives(tmp_path: Pat
     state = client.get("/api/workspace?scan_id=scan-1").json()
     assert state["files"][0]["excluded"] is False
     assert state["files"][0]["status"] == "review"
-    assert state["legacy_exclusions_pending_review"] == 1
+    assert state["legacy_decisions_pending_review"] == 1
 
     ready = client.put("/api/workspace/decision", json={
         "scan_id": "scan-1", "scope": "file", "key": "config.json",
@@ -192,3 +192,27 @@ def test_incoming_requires_confirmation_and_copies_only_non_excluded_files(tmp_p
     assert (source / "keep.txt").read_text(encoding="utf-8") == "original payload"
     assert (source / "skip.txt").read_text(encoding="utf-8") == "must stay untouched"
     assert summary
+
+
+def test_ready_status_is_also_scoped_by_source(tmp_path: Path):
+    data_dir = tmp_path / "pao_data"
+    data_a = _make_data(tmp_path / "source-a", tmp_path / "out-a")
+    data_b = _make_data(tmp_path / "source-b", tmp_path / "out-b")
+    request_a, service_a = _request(data_dir, data_a)
+    request_b, service_b = _request(data_dir, data_b)
+    app_a = FastAPI()
+    app_a.state.service = service_a
+    app_a.include_router(router)
+    app_b = FastAPI()
+    app_b.state.service = service_b
+    app_b.include_router(router)
+
+    response = TestClient(app_a).put("/api/workspace/decision", json={
+        "scan_id": "scan-1", "scope": "file", "key": "config.json",
+        "project_name": "Demo", "status": "ready", "excluded": False,
+    })
+    assert response.status_code == 200
+    state_a = TestClient(app_a).get("/api/workspace?scan_id=scan-1").json()
+    state_b = TestClient(app_b).get("/api/workspace?scan_id=scan-1").json()
+    assert state_a["files"][0]["status"] == "ready"
+    assert state_b["files"][0]["status"] == "review"
