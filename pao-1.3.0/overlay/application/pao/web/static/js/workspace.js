@@ -10,7 +10,7 @@
     return data;
   }
   async function openWorkspace() {
-    const scan=window.PAO?.state?.scan;
+    const scan=(typeof PAO !== 'undefined' && PAO.state) ? PAO.state.scan : null;
     if(!scan) { alert('Сначала выполните сканирование.'); return; }
     state=await api('/api/workspace?scan_id='+encodeURIComponent(scan.scan_id));
     document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view==='workspace'));
