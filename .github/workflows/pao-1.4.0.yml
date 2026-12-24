@@ -144,7 +144,17 @@ jobs:
           Path('BUILD_MANIFEST.json').write_text(json.dumps({'version':'1.4.0','files':files},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           Path('SHA256SUMS.txt').write_text(''.join(f"{x['sha256']}  {x['path']}\n" for x in files),encoding='utf-8')
           PY
-          zip -qr -UN=UTF8 ../build/PAO-1.4.0.zip .
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          archive = Path("../build/PAO-1.4.0.zip")
+          with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for path in sorted(Path(".").rglob("*")):
+                  if path.is_file() and path.name not in {"SHA256SUMS.txt", "BUILD_MANIFEST.json"}:
+                      zf.write(path, arcname=path.as_posix())
+              zf.write("BUILD_MANIFEST.json", "BUILD_MANIFEST.json")
+              zf.write("SHA256SUMS.txt", "SHA256SUMS.txt")
+          PY
           python - <<'PY'
           import hashlib, json, zipfile
           from pathlib import Path
