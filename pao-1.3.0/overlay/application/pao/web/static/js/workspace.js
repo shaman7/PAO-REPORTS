@@ -12,6 +12,7 @@
   async function openWorkspace() {
     const scan=(typeof PAO !== 'undefined' && PAO.state) ? PAO.state.scan : null;
     if(!scan) { alert('Сначала выполните сканирование.'); return; }
+    if (typeof PAO !== 'undefined') PAO.state.view='workspace';
     state=await api('/api/workspace?scan_id='+encodeURIComponent(scan.scan_id));
     document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view==='workspace'));
     $('#view-title').textContent='Export Workspace';
@@ -90,6 +91,9 @@
       catch(e) { alert(e.message); }
     });
   }
+  window.PAO_RENDERERS = window.PAO_RENDERERS || {};
+  window.PAO_RENDERERS.workspace = () => { openWorkspace().catch(e=>alert(e.message)); };
+  if (typeof PAO !== 'undefined') PAO.titles.workspace=['Export Workspace','Подготовка проверенного набора файлов к экспорту'];
   document.addEventListener('DOMContentLoaded',()=>{
     const sidebar=$('.sidebar');
     if(!sidebar) return;
