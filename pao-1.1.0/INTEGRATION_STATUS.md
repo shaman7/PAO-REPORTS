@@ -14,7 +14,7 @@
 
 ## Проверки CI
 
-GitHub Actions [run #117](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609434718) — **success**.
+GitHub Actions [run #121](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609997892) — **success**.
 
 - 42 исходных теста PAO v1.0.0 — пройдены.
 - 33 регрессионных теста PAO 1.1.0-dev — пройдены.
@@ -44,8 +44,8 @@ GitHub Actions [run #117](https://github.com/shaman7/PAO-REPORTS/actions/runs/51
 - ZIP integrity: проверка архива прошла.
 - Локальный smoke test в Linux: сервер стартовал; `/`, `/api/health`, `/api/state`, `/api/progress` вернули HTTP 200; `/api/health` сообщил версию `1.1.0-dev`.
 - Служебные `__pycache__`, `.pyc`, `.pytest_cache` в повторной сборке отсутствуют.
-- SHA-256: `a8605ad396d8d6e9a2862fc357d692a84c9e9d9a201191879ba724e123344ed1`.
-- Артефакт доступен в [GitHub Actions run #117](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609434718), хранение артефакта — 30 дней.
+- SHA-256: `7b1983db9c38a33c269d8aea09f5bf772e871cd896ebe3562c31880a8945204e`.
+- Артефакт доступен в [GitHub Actions run #121](https://github.com/shaman7/PAO-REPORTS/actions/runs/51609997892), хранение артефакта — 30 дней.
 
 ## Что ещё не подтверждено
 
