@@ -13,8 +13,8 @@
 ## Проверки
 
 - Исходный набор PAO v1.0.0: **42 теста пройдены**.
-- Новые regression tests PAO 1.1.0: **32 теста пройдены**.
-- Итого: **74 теста OK**.
+- Новые regression tests PAO 1.1.0: **33 теста пройдены**.
+- Итого: **75 тестов OK**.
 - Python `compileall` и JavaScript `node --check` прошли.
 - Добавлен end-to-end тест классификации ZIP через `_classify_file`.
 - Добавлены файловые тесты INCOMING: копирование, повторный запуск, конфликт имён, path traversal, SHA-256 mismatch и подтверждение.
