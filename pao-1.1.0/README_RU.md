@@ -7,7 +7,7 @@
 
 1. Ложные версии из лицензий и сторонних зависимостей.
 2. Подмена идентичности внешнего ZIP упоминаниями других проектов в его README/CHANGELOG.
-3. Неверная маркировка агрегата «другие проекты» как UNKNOWN в отдельном отчёте.
+3. Неверная маркировка агрегата «Другие проекты» как UNKNOWN в отдельном отчёте.
 4. Несогласованность общих счётчиков MASTER_REPORT и фактического списка UNKNOWN.
 5. Отображение `undefined` в INCOMING из-за обращения к `.length` у числовых счётчиков.
 
@@ -17,15 +17,24 @@
 - `application/pao/archive_analyzer/analyzer.py`
 - `application/pao/core/pipeline.py`
 - `application/pao/core/report_scope.py`
+- `application/pao/core/incoming.py`
+- `application/pao/core/utils.py`
 - `application/pao/reports/generator.py`
 - `application/pao/reports/project_report.py`
 - `application/pao/classifier/engine.py` и `rules.py`
+- `application/pao/scanner/`, `duplicate_detector/`, `html_analyzer/`, `image_analyzer/`
 - `application/pao/web/static/js/views2.js`
 - `application/pao/quality_guards.py`
 
-Папка `application` — это **частичная рабочая копия затронутых модулей и необходимых зависимостей**, а не полный автономный дистрибутив PAO. Оригинальный ZIP v1.0.0 оставлен нетронутым.
+Папка `application` — это **рабочая копия затронутых модулей и необходимых зависимостей**, но ещё не полный автономный дистрибутив PAO. Оригинальный ZIP v1.0.0 оставлен нетронутым.
 
 ## Проверки
+
+Последний подтверждённый GitHub Actions прогон:
+- **32 теста пройдены**;
+- Python `compileall` прошёл;
+- JavaScript `node --check` прошёл;
+- есть end-to-end тест классификации ZIP через конвейер и файловые тесты INCOMING.
 
 Локально в каталоге `pao-1.1.0`:
 
@@ -35,13 +44,10 @@ node --check application/pao/web/static/js/views2.js
 PYTHONPATH=application python -m unittest discover -s tests -v
 ```
 
-Те же проверки выполняет GitHub Actions в этой ветке. Смотри вкладку Actions репозитория.
-
 ## Что осталось
 
-- Полностью восстановить исходное дерево приложения в рабочей копии.
-- Прогнать исходный набор тестов PAO v1.0.0 и дополнительные регрессии вместе.
-- Добавить интеграционный тест копирования INCOMING на временной файловой системе.
+- Восстановить полный исходный набор модулей и ресурсов приложения в рабочей копии.
+- Прогнать исходный набор тестов PAO v1.0.0 вместе с новыми регрессиями.
 - Проверить формирование всех отчётов на реальных примерах из `REPORTS.zip`.
 - Собрать полный архив PAO 1.1.0, вычислить SHA-256 и проверить запуск на macOS/Windows.
 
