@@ -38,8 +38,19 @@
         <option value="review" ${f.status==='review'?'selected':''}>На проверке</option>
         <option value="ready" ${f.status==='ready'?'selected':''} ${f.excluded?'disabled':''}>Готово к экспорту</option>
         <option value="excluded" ${f.file_excluded?'selected':''}>Исключено</option>
-      </select></td></tr>`).join('')}
+      </select> <button class="btn small" data-preview="${esc(f.rel_path)}">Просмотр</button></td></tr>`).join('')}
       </tbody></table></div><p class="small muted">Найденные файлы не экспортируются автоматически. Решения хранятся отдельно от результатов сканирования.</p></div>`;
+    root.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',()=>{
+      const overlay=document.createElement('div');
+      overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:10000;padding:3vh 3vw;display:flex;flex-direction:column;gap:10px';
+      const bar=document.createElement('div'); bar.style.cssText='display:flex;justify-content:space-between;color:white;align-items:center';
+      const label=document.createElement('b'); label.textContent=b.dataset.preview;
+      const close=document.createElement('button'); close.className='btn'; close.textContent='Закрыть'; close.onclick=()=>overlay.remove();
+      const frame=document.createElement('iframe'); frame.setAttribute('sandbox',''); frame.referrerPolicy='no-referrer';
+      frame.style.cssText='width:100%;height:100%;border:0;background:white;border-radius:8px';
+      frame.src='/api/workspace/preview?scan_id='+encodeURIComponent(scan.scan_id)+'&path='+encodeURIComponent(b.dataset.preview);
+      bar.append(label,close); overlay.append(bar,frame); document.body.append(overlay);
+    }));
     root.querySelectorAll('[data-project]').forEach(b=>b.addEventListener('click',async()=>{
       await api('/api/workspace/decision',{method:'PUT',body:JSON.stringify({scope:'project',key:b.dataset.project,excluded:b.dataset.excluded!=='1',status:b.dataset.excluded==='1'?'review':'excluded',reason:'Решение пользователя'})}); await openWorkspace();
     }));
