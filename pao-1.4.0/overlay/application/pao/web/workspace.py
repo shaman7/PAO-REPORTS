@@ -69,6 +69,27 @@ def _set_decision(conn, scope: str, key: str, excluded: bool, status: str, reaso
                  (scope,key,int(excluded),status,reason,now))
 
 
+
+
+def _project_identity(source: str, project: str) -> dict[str, str]:
+    return identity_record(source, project, ".")
+
+
+def _file_identity(source: str, project: str, record: dict[str, Any]) -> dict[str, str]:
+    return identity_record(source, project, str(record.get("rel_path") or ""),
+                           record.get("sha256"))
+
+
+def _pi_exclusion(conn, source: str, project: str, record: dict[str, Any] | None = None):
+    project_identity = _project_identity(source, project)
+    project_decision = _pi_get_decision(conn, "project", project_identity["project_id"])
+    file_decision = {"excluded": 0, "reason": ""}
+    if record is not None:
+        file_identity = _file_identity(source, project, record)
+        file_decision = _pi_get_decision(conn, "file", file_identity["file_id"])
+    return project_decision, file_decision
+
+
 def filter_scan_for_incoming(request: Request, data: dict[str, Any]) -> dict[str, Any]:
     """Применяет только source-scoped исключения Project Intelligence."""
     source = str(data.get("source") or "")
@@ -282,7 +303,6 @@ def decision_history(request: Request, scope: str = "", key: str = ""):
         rows=conn.execute(sql+" ORDER BY id DESC LIMIT 500",args).fetchall()
         return {"history":[dict(r) for r in rows]}
     finally:
-        pi_conn.close()
         conn.close()
 
 
@@ -452,4 +472,6 @@ def create_export(request: Request, payload: dict[str,Any] = Body(...)):
         conn.commit()
         return {"created":True,"archive":str(dest),"files":len(allowed),"bytes":sum(x["size"] for x in allowed),"manifest":manifest,
                 "github_write_allowed":False}
-    finally: conn.close()
+    finally:
+        pi_conn.close()
+        conn.close()
