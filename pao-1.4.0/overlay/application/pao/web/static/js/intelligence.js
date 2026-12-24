@@ -84,7 +84,7 @@
                 <div class="small" style="margin-top:8px">${(p.files || []).map(f => `
                   <div class="row-between" style="padding:5px 0;border-bottom:1px solid var(--line)">
                     <div style="min-width:0;overflow-wrap:anywhere"><code>${esc(f.rel_path)}</code><div class="muted">${esc(f.kind || '')} · ${esc(fmtSize(f.size || 0))}</div></div>
-                    <button class="btn small" data-exclude-file="${esc(f.file_id)}">Исключить файл</button>
+                    <button class="btn small" data-toggle-file="${esc(f.file_id)}" data-excluded="${f.file_excluded ? '1' : '0'}">${f.file_excluded ? 'Вернуть файл' : 'Исключить файл'}</button>
                   </div>`).join('') || '<div class="muted">Файлов нет.</div>'}</div>
               </details>
             </div>`).join('') || '<div class="empty">Нет активных проектов.</div>'}
@@ -95,11 +95,11 @@
         btn.disabled = true;
         try { await setDecision(scan, p, 'project', true); } catch(e) { toast(e.message, 'bad'); btn.disabled = false; }
       }));
-      box.querySelectorAll('[data-exclude-file]').forEach(btn => btn.addEventListener('click', async () => {
-        const f = projects.flatMap(p => (p.files || []).map(x => ({...x, project_name:p.name}))).find(x => x.file_id === btn.dataset.excludeFile);
+      box.querySelectorAll('[data-toggle-file]').forEach(btn => btn.addEventListener('click', async () => {
+        const f = projects.flatMap(p => (p.files || []).map(x => ({...x, project_name:p.name}))).find(x => x.file_id === btn.dataset.toggleFile);
         if (!f) return;
         btn.disabled = true;
-        try { await setDecision(scan, f, 'file', true); } catch(e) { toast(e.message, 'bad'); btn.disabled = false; }
+        try { await setDecision(scan, f, 'file', btn.dataset.excluded !== '1'); } catch(e) { toast(e.message, 'bad'); btn.disabled = false; }
       }));
     } catch (err) { box.innerHTML = '<div class="panel"><div class="empty">' + esc(err.message) + '</div></div>'; }
   }
