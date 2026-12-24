@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Body, HTTPException, Query
+from fastapi import APIRouter, Body, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 
 router = APIRouter(prefix="/api/workspace", tags=["export-workspace"])
@@ -43,7 +43,7 @@ def _db(request) -> Path:
     return Path(request.app.state.service.data_dir) / "export_workspace.db"
 
 
-def _scan(request, scan_id: str | None):
+def _scan(request: Request, scan_id: str | None):
     data = request.app.state.service.db.load_scan(scan_id)
     if not data:
         raise HTTPException(404, "Скан не найден. Сначала выполните сканирование.")
@@ -64,7 +64,7 @@ def _set_decision(conn, scope: str, key: str, excluded: bool, status: str, reaso
 
 
 @router.get("")
-def workspace_state(request, scan_id: str | None = None):
+def workspace_state(request: Request, scan_id: str | None = None):
     data = _scan(request, scan_id)
     conn = _connect(_db(request))
     try:
@@ -91,7 +91,7 @@ def workspace_state(request, scan_id: str | None = None):
 
 
 @router.put("/decision")
-def update_decision(request, payload: dict[str,Any] = Body(...)):
+def update_decision(request: Request, payload: dict[str,Any] = Body(...)):
     scope=str(payload.get("scope","")); key=str(payload.get("key","")).strip()
     if scope not in {"project","file"} or not key:
         raise HTTPException(400,"Укажите scope=project/file и key.")
@@ -109,7 +109,7 @@ def update_decision(request, payload: dict[str,Any] = Body(...)):
 
 
 @router.get("/history")
-def decision_history(request, scope: str = "", key: str = ""):
+def decision_history(request: Request, scope: str = "", key: str = ""):
     conn=_connect(_db(request))
     try:
         sql="SELECT * FROM decision_history WHERE 1=1"; args=[]
@@ -131,7 +131,7 @@ def _safe_file(root: Path, rel: str) -> Path:
 
 
 @router.get("/preview")
-def preview(request, scan_id: str, path: str):
+def preview(request: Request, scan_id: str, path: str):
     data=_scan(request,scan_id)
     source=Path(data.get("source","")).resolve()
     target=_safe_file(source,path)
@@ -159,7 +159,7 @@ def preview(request, scan_id: str, path: str):
 
 
 @router.post("/export")
-def create_export(request, payload: dict[str,Any] = Body(...)):
+def create_export(request: Request, payload: dict[str,Any] = Body(...)):
     if payload.get("confirmed") is not True:
         raise HTTPException(400,"Экспорт требует явного подтверждения (confirmed=true).")
     data=_scan(request,str(payload.get("scan_id") or "") or None)
