@@ -22,6 +22,8 @@
 
 ## Проверка
 
+В GitHub Actions запускаются проверки на Python 3.11: исходные и регрессионные тесты, compileall, синтаксис JavaScript/macOS launcher, сборка ZIP; отдельная матрица проверяет запуск приложения и HTTP API на Ubuntu, Windows и macOS.
+
 В GitHub Actions последовательно запускаются:
 1. Python compileall;
 2. синтаксическая проверка JavaScript и macOS launcher;
