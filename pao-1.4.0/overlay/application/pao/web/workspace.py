@@ -145,17 +145,19 @@ def workspace_state(request: Request, scan_id: str | None = None):
         files = []
         for project in data.get("projects", []):
             name = str(project.get("name") or "UNKNOWN")
-            legacy = _decision(conn, "project", name)
+            project_identity = _project_identity(source, name)
+            legacy = _decision(conn, "project", project_identity["project_id"])
             project_decision, _ = _pi_exclusion(pi_conn, source, name)
             excluded = bool(project_decision.get("excluded"))
             status = "excluded" if excluded else (legacy.get("status") if legacy.get("status") != "excluded" else "review")
             projects.append({**project, **legacy, "excluded": excluded, "status": status,
                              "reason": project_decision.get("reason") or legacy.get("reason", ""),
-                             "project_id": _project_identity(source, name)["project_id"]})
+                             "project_id": project_identity["project_id"]})
         for record in data.get("files", []):
             project = str(record.get("project") or "UNKNOWN")
             rel = str(record.get("rel_path") or record.get("id") or "")
-            legacy = _decision(conn, "file", rel)
+            file_identity = _file_identity(source, project, record)
+            legacy = _decision(conn, "file", file_identity["file_id"])
             project_decision, file_decision = _pi_exclusion(pi_conn, source, project, record)
             project_excluded = bool(project_decision.get("excluded"))
             file_excluded = bool(file_decision.get("excluded"))
@@ -165,12 +167,14 @@ def workspace_state(request: Request, scan_id: str | None = None):
                           "status": status,
                           "reason": file_decision.get("reason") or project_decision.get("reason") or legacy.get("reason", ""),
                           "project_id": _project_identity(source, project)["project_id"],
-                          "file_id": _file_identity(source, project, record)["file_id"]})
+                          "file_id": file_identity["file_id"]})
         eligible = [f for f in files if not f["excluded"] and f["status"] == "ready"]
-        legacy_count = conn.execute("SELECT COUNT(*) FROM decisions WHERE excluded=1").fetchone()[0]
-        notice = "Исключения проектов и файлов привязаны к текущему SOURCE. Статусы «На проверке» и «Готово к экспорту» хранятся отдельно."
+        legacy_count = conn.execute(
+            "SELECT COUNT(*) FROM decisions WHERE item_key NOT LIKE 'prj_%' AND item_key NOT LIKE 'fil_%'"
+        ).fetchone()[0]
+        notice = "Исключения и новые статусы привязаны к текущему SOURCE. Статусы хранятся отдельно от Project Intelligence."
         if legacy_count:
-            notice += f" Найдено старых исключений без SOURCE-привязки: {legacy_count}; они не применяются автоматически и требуют ручной проверки."
+            notice += f" Найдено старых решений без SOURCE-привязки: {legacy_count}; они не переносятся автоматически и требуют ручной проверки."
         return {"scan_id": data.get("scan_id"), "source_id": identity_record(source, "SOURCE", ".")["source_id"],
                 "projects": projects, "files": files,
                 "counts": {"projects": len(projects), "files": len(files),
@@ -178,7 +182,7 @@ def workspace_state(request: Request, scan_id: str | None = None):
                            "excluded_files": sum(bool(f["file_excluded"]) for f in files),
                            "ready_files": len(eligible),
                            "ready_bytes": sum(int(f.get("size") or 0) for f in eligible)},
-                "legacy_exclusions_pending_review": legacy_count, "notice": notice}
+                "legacy_decisions_pending_review": legacy_count, "notice": notice}
     finally:
         pi_conn.close()
         conn.close()
@@ -230,7 +234,7 @@ def update_decision(request: Request, payload: dict[str, Any] = Body(...)):
     # Keep review/ready state in the legacy workspace DB, but never use its old
     # source-less exclusion bit to filter INCOMING or exports.
     if not excluded:
-        legacy_key = project_name if scope == "project" else item_path
+        legacy_key = identity_id
         legacy_conn = _connect(_db(request))
         try:
             _set_decision(legacy_conn, scope, legacy_key, False, status, str(payload.get("reason") or "")[:2000])
@@ -447,7 +451,8 @@ def create_export(request: Request, payload: dict[str,Any] = Body(...)):
             if not rel: continue
             project_name = str(f.get("project") or "UNKNOWN")
             project_decision, file_decision = _pi_exclusion(pi_conn, str(data.get("source") or ""), project_name, f)
-            legacy_file = _decision(conn, "file", rel)
+            file_identity = _file_identity(str(data.get("source") or ""), project_name, f)
+            legacy_file = _decision(conn, "file", file_identity["file_id"])
             if project_decision.get("excluded") or file_decision.get("excluded") or legacy_file.get("status") != "ready": continue
             try: path=_safe_file(source,rel)
             except HTTPException: continue
