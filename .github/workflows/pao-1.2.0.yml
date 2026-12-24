@@ -1,0 +1,107 @@
+name: PAO 1.2.0 duplicate management
+
+on:
+  push:
+    branches: [work/pao-1.2.0-duplicate-management]
+    paths:
+      - "pao-1.2.0/**"
+      - ".github/workflows/pao-1.2.0.yml"
+      - "pao-1.1.0/application/**"
+  workflow_dispatch:
+
+concurrency:
+  group: pao-1-2-0-duplicate-management
+  cancel-in-progress: true
+
+jobs:
+  quality-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare PAO 1.2.0 application from verified 1.1.0 baseline
+        shell: bash
+        run: |
+          mkdir -p pao-1.2.0/application
+          cp -a pao-1.1.0/application/. pao-1.2.0/application/
+          cd pao-1.2.0/application
+          base64 -d ../patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
+          git apply --check /tmp/pao-1.2.0.patch
+          git apply /tmp/pao-1.2.0.patch
+      - name: Install dependencies
+        working-directory: pao-1.2.0/application
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt httpx
+      - name: Compile Python
+        working-directory: pao-1.2.0/application
+        run: python -m compileall -q pao
+      - name: Check JavaScript and macOS launcher
+        working-directory: pao-1.2.0/application
+        shell: bash
+        run: |
+          node --check pao/web/static/js/views2.js
+          bash -n START_mac.command
+      - name: Run PAO 1.2.0 unit and regression tests
+        working-directory: pao-1.2.0/application
+        run: python -m pytest -q
+      - name: Run PAO 1.2.0 runtime smoke
+        working-directory: pao-1.2.0/application
+        run: python tests/runtime_smoke.py
+      - name: Re-run PAO 1.1.0 regression suite against its unchanged baseline
+        working-directory: pao-1.1.0
+        env:
+          PYTHONPATH: application
+        run: |
+          python -m pip install -r application/requirements.txt -r application/requirements-dev.txt httpx
+          python -m pytest -c application/pytest.ini -q application/pao/tests
+          python -m unittest discover -s tests -v
+      - name: Build PAO 1.2.0-dev ZIP and SHA-256
+        working-directory: pao-1.2.0/application
+        shell: bash
+        run: |
+          mkdir -p ../build
+          find . -type d \( -name "__pycache__" -o -name ".pytest_cache" -o -name ".venv" -o -name "pao_data" \) -prune -exec rm -rf {} +
+          find . -type f ! -path './SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          zip -qr ../build/PAO-1.2.0-dev.zip .
+          cd ../build
+          sha256sum PAO-1.2.0-dev.zip > PAO-1.2.0-dev.zip.sha256
+          unzip -t PAO-1.2.0-dev.zip
+          sha256sum -c PAO-1.2.0-dev.zip.sha256
+      - name: Upload PAO 1.2.0-dev artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PAO-1.2.0-dev
+          path: |
+            pao-1.2.0/build/PAO-1.2.0-dev.zip
+            pao-1.2.0/build/PAO-1.2.0-dev.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  runtime-smoke:
+    name: Runtime smoke (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare PAO 1.2.0 application
+        shell: bash
+        run: |
+          mkdir -p pao-1.2.0/application
+          cp -a pao-1.1.0/application/. pao-1.2.0/application/
+          cd pao-1.2.0/application
+          base64 -d ../patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
+          git apply --check /tmp/pao-1.2.0.patch
+          git apply /tmp/pao-1.2.0.patch
+      - name: Install runtime dependencies
+        working-directory: pao-1.2.0/application
+        run: python -m pip install -r requirements.txt
+      - name: Start PAO and check HTTP endpoints
+        working-directory: pao-1.2.0/application
+        run: python tests/runtime_smoke.py
