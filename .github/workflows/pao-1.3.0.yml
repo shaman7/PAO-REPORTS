@@ -48,6 +48,30 @@ jobs:
           if 'src="/static/js/workspace.js"' not in html:
               html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
               index.write_text(html, encoding="utf-8")
+          # Учитываем исключения также в старом INCOMING API, не затирая код 1.2.0.
+          python - <<'PY'
+          from pathlib import Path
+          app = Path("pao-1.3.0/application/pao/web/app.py")
+          source = app.read_text(encoding="utf-8")
+          source = source.replace(
+              "def incoming_plan_view(scan_id: str | None = None)",
+              "def incoming_plan_view(request: Request, scan_id: str | None = None)"
+          )
+          source = source.replace(
+              "incoming = incoming_plan(data)",
+              "from pao.web.workspace import filter_scan_for_incoming\nincoming = incoming_plan(filter_scan_for_incoming(request, data))"
+          )
+          source = source.replace(
+              "def incoming_create(payload: dict[str, Any] = Body(...))",
+              "def incoming_create(request: Request, payload: dict[str, Any] = Body(...))"
+          )
+          source = source.replace(
+              "return service.incoming(payload.get(\"scan_id\") or None, confirmed)",
+              "from pao.web.workspace import incoming_with_exclusions\n        return incoming_with_exclusions(service, request, payload.get(\"scan_id\") or None, confirmed)"
+          )
+          if "incoming_with_exclusions(service, request" not in source:
+              raise SystemExit("Cannot patch incoming endpoint to honor exclusions")
+          app.write_text(source, encoding="utf-8")
           PY
           cp pao-1.3.0/README_RU.md pao-1.3.0/application/README_RU.md
           cp pao-1.3.0/CHANGELOG.md pao-1.3.0/application/CHANGELOG.md
@@ -140,6 +164,30 @@ jobs:
           if 'src="/static/js/workspace.js"' not in html:
               html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
               index.write_text(html, encoding="utf-8")
+          # Учитываем исключения также в старом INCOMING API, не затирая код 1.2.0.
+          python - <<'PY'
+          from pathlib import Path
+          app = Path("pao-1.3.0/application/pao/web/app.py")
+          source = app.read_text(encoding="utf-8")
+          source = source.replace(
+              "def incoming_plan_view(scan_id: str | None = None)",
+              "def incoming_plan_view(request: Request, scan_id: str | None = None)"
+          )
+          source = source.replace(
+              "incoming = incoming_plan(data)",
+              "from pao.web.workspace import filter_scan_for_incoming\nincoming = incoming_plan(filter_scan_for_incoming(request, data))"
+          )
+          source = source.replace(
+              "def incoming_create(payload: dict[str, Any] = Body(...))",
+              "def incoming_create(request: Request, payload: dict[str, Any] = Body(...))"
+          )
+          source = source.replace(
+              "return service.incoming(payload.get(\"scan_id\") or None, confirmed)",
+              "from pao.web.workspace import incoming_with_exclusions\n        return incoming_with_exclusions(service, request, payload.get(\"scan_id\") or None, confirmed)"
+          )
+          if "incoming_with_exclusions(service, request" not in source:
+              raise SystemExit("Cannot patch incoming endpoint to honor exclusions")
+          app.write_text(source, encoding="utf-8")
           PY
       - name: Install runtime dependencies
         working-directory: pao-1.3.0/application
