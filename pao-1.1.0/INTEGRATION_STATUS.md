@@ -15,7 +15,7 @@
 
 ## Проверки CI
 
-GitHub Actions [run #135](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611184690).
+GitHub Actions [run #134](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611094465).
 
 - 42 исходных теста PAO v1.0.0 — OK.
 - 33 регрессионных теста PAO 1.1.0-dev — OK.
@@ -25,12 +25,12 @@ GitHub Actions [run #135](https://github.com/shaman7/PAO-REPORTS/actions/runs/51
 - bash -n macOS launcher — OK.
 - Runtime smoke Linux — OK.
 - Runtime smoke Windows — OK (после исправления UTF-8 console output).
-- macOS runtime job пока в очереди; его результат не подтверждён.
+- macOS runtime job `macos-15` пока в очереди; его результат не подтверждён.
 - ZIP build и upload artifact — OK.
 
 ## Проверка исходных отчётов
 
-См. [REPORTS_VALIDATION.md](application/REPORTS_VALIDATION.md).
+См. [REPORTS_VALIDATION.md](REPORTS_VALIDATION.md).
 
 - Исходный скан: 3571 файл.
 - Настоящий UNKNOWN: 3146.
@@ -41,12 +41,12 @@ GitHub Actions [run #135](https://github.com/shaman7/PAO-REPORTS/actions/runs/51
 ## Собранный дистрибутив
 
 - Файл: `PAO-1.1.0-dev.zip`.
-- Размер: **149631 байт**.
-- Содержимое: **87 файлов**.
+- Размер: **149682 байта**.
+- Содержимое: **112 файлов**.
 - Кэши `__pycache__`, `.pyc`, `.pytest_cache` исключены.
 - ZIP integrity — OK.
-- SHA-256: `b873283e752decdff50c5e89c1bce52a7347bb0992ac16e803911c1ca90a15b8`.
-- Artifact ID: `17778261898`; доступен в [GitHub Actions run #135](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611184690), срок хранения — 30 дней.
+- SHA-256: `674c949d3d712b7928141af008f4149ae9cf513d628ecd612b93b4f131f7c261`.
+- Artifact ID: `17778281777`; доступен в [GitHub Actions run #134](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611094465), срок хранения — 30 дней.
 - Скачанный ZIP дополнительно распакован и проверен: compileall, bash -n, node --check и `python -m pao.main --help` — OK.
 
 ## Что ещё не подтверждено
