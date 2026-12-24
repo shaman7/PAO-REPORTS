@@ -11,43 +11,41 @@
 4. Несогласованность общих счётчиков MASTER_REPORT и фактического списка UNKNOWN.
 5. Отображение `undefined` в INCOMING из-за обращения к `.length` у числовых счётчиков.
 
-## Что уже внесено в рабочую копию
+## Рабочая копия
 
-- `application/pao/version_analyzer/analyzer.py`
-- `application/pao/archive_analyzer/analyzer.py`
-- `application/pao/core/pipeline.py`
-- `application/pao/core/report_scope.py`
-- `application/pao/core/incoming.py`
-- `application/pao/core/utils.py`
-- `application/pao/reports/generator.py`
-- `application/pao/reports/project_report.py`
-- `application/pao/classifier/engine.py` и `rules.py`
-- `application/pao/scanner/`, `duplicate_detector/`, `html_analyzer/`, `image_analyzer/`
-- `application/pao/web/static/js/views2.js`
-- `application/pao/quality_guards.py`
+В `application/` находятся затронутые модули, необходимые зависимости, оригинальные тесты PAO v1.0.0 и их фикстуры. В частности, обновлены:
+- извлечение версий и анализ архивов;
+- конвейер классификации;
+- подсчёт scope и генераторы отчётов;
+- файловая реализация INCOMING;
+- таблица INCOMING в веб-интерфейсе.
 
-Папка `application` — это **рабочая копия затронутых модулей и необходимых зависимостей**, но ещё не полный автономный дистрибутив PAO. Оригинальный ZIP v1.0.0 оставлен нетронутым.
+Папка `application` — это рабочая копия для проверки изменений, но ещё не полный автономный дистрибутив PAO: некоторые ресурсы/запускатели исходного архива ещё не восстановлены. Оригинальный ZIP v1.0.0 оставлен нетронутым.
 
 ## Проверки
 
 Последний подтверждённый GitHub Actions прогон:
-- **32 теста пройдены**;
+- **42 исходных теста PAO v1.0.0 — пройдены**;
+- **32 новых регрессионных теста — пройдены**;
+- всего **74 теста OK**;
 - Python `compileall` прошёл;
-- JavaScript `node --check` прошёл;
-- есть end-to-end тест классификации ZIP через конвейер и файловые тесты INCOMING.
+- JavaScript `node --check` прошёл.
 
-Локально в каталоге `pao-1.1.0`:
+[Открыть результат CI](https://github.com/shaman7/PAO-REPORTS/actions/runs/51608147489).
+
+Локальные команды из каталога `pao-1.1.0`:
 
 ```bash
+python -m pip install -r application/requirements.txt -r application/requirements-dev.txt httpx
 PYTHONPATH=application python -m compileall -q application/pao
 node --check application/pao/web/static/js/views2.js
+PYTHONPATH=application python -m pytest -c application/pytest.ini -q application/pao/tests
 PYTHONPATH=application python -m unittest discover -s tests -v
 ```
 
 ## Что осталось
 
-- Восстановить полный исходный набор модулей и ресурсов приложения в рабочей копии.
-- Прогнать исходный набор тестов PAO v1.0.0 вместе с новыми регрессиями.
+- Восстановить все недостающие ресурсы и запускатели полного исходного дистрибутива.
 - Проверить формирование всех отчётов на реальных примерах из `REPORTS.zip`.
 - Собрать полный архив PAO 1.1.0, вычислить SHA-256 и проверить запуск на macOS/Windows.
 
