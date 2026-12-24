@@ -1,0 +1,256 @@
+name: PAO 1.3.0 Export Workspace
+
+on:
+  push:
+    branches: [work/pao-1.3.0-export-workspace]
+    paths:
+      - "pao-1.3.0/**"
+      - "pao-1.2.0/**"
+      - "pao-1.1.0/application/**"
+      - ".github/workflows/pao-1.3.0.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: pao-1-3-0-export-workspace-final
+  cancel-in-progress: true
+
+jobs:
+  quality-and-build:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Assemble verified 1.2.0 baseline and 1.3.0 overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pao-1.2.0/application pao-1.3.0/application
+          cp -a pao-1.1.0/application/. pao-1.2.0/application/
+          base64 -d pao-1.2.0/patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
+          git apply --check --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
+          git apply --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
+          cp -a pao-1.2.0/application/. pao-1.3.0/application/
+          cp -a pao-1.3.0/overlay/application/. pao-1.3.0/application/
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          app = Path("pao-1.3.0/application/pao/web/app.py")
+          source = app.read_text(encoding="utf-8")
+          anchor = "    return app\n\n\ndef serve("
+          if "app.include_router(workspace_router)" not in source:
+              if anchor not in source:
+                  raise SystemExit("Cannot integrate workspace router: app.py anchor missing")
+              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\n    app.include_router(workspace_router)\n\n" + anchor)
+              app.write_text(source, encoding="utf-8")
+          index = Path("pao-1.3.0/application/pao/web/static/index.html")
+          html = index.read_text(encoding="utf-8")
+          if 'src="/static/js/workspace.js"' not in html:
+              html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
+              index.write_text(html, encoding="utf-8")
+          init_file = Path("pao-1.3.0/application/pao/__init__.py")
+          init_text = init_file.read_text(encoding="utf-8")
+          init_file.write_text(re.sub(r'__version__\s*=\s*"[^"]+"', '__version__ = "1.3.0"', init_text), encoding="utf-8")
+          smoke = Path("pao-1.3.0/application/tests/runtime_smoke.py")
+          smoke_text = smoke.read_text(encoding="utf-8")
+          smoke.write_text(re.sub(r'health.get\("version"\) != "[^"]+"', 'health.get("version") != "1.3.0"', smoke_text), encoding="utf-8")
+          html = index.read_text(encoding="utf-8")
+          html = re.sub(r"v\d+\.\d+\.\d+(?:-dev)?", "v1.3.0", html)
+          index.write_text(html, encoding="utf-8")
+          Path("pao-1.3.0/application/VERSION").write_text("1.3.0\n", encoding="utf-8")
+          PY
+          # Переписываем оба INCOMING endpoint целиком, чтобы исключения применялись без изменения остальных API.
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          app = Path("pao-1.3.0/application/pao/web/app.py")
+          source = app.read_text(encoding="utf-8")
+          plan_pattern = r'    @app.get\("/api/incoming/plan"\)\n    def incoming_plan_view\([^\n]*\).*?(?=    @app.post\("/api/incoming"\))'
+          plan_replacement = '''    @app.get("/api/incoming/plan")
+              def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
+                  data = scan_or_404(scan_id)
+                  from pao.core.incoming import incoming_plan
+                  from pao.web.workspace import filter_scan_for_incoming
+                  incoming = data.get("incoming") or {}
+                  if not incoming or "projects" not in incoming:
+                      incoming = incoming_plan(filter_scan_for_incoming(request, data))
+                  return incoming
+          
+          '''
+          source, plan_count = re.subn(plan_pattern, plan_replacement, source, count=1, flags=re.S)
+          create_pattern = r'    @app.post\("/api/incoming"\)\n    def incoming_create\([^\n]*\).*?(?=    @app\.)'
+          create_replacement = '''    @app.post("/api/incoming")
+              def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+                  confirmed = payload.get("confirmed") is True
+                  from pao.web.workspace import incoming_with_exclusions
+                  return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
+          
+          '''
+          source, create_count = re.subn(create_pattern, create_replacement, source, count=1, flags=re.S)
+          if plan_count != 1 or create_count != 1:
+              raise SystemExit(f"INCOMING endpoint integration failed: plan={plan_count}, create={create_count}")
+          app.write_text(source, encoding="utf-8")
+          PY
+          cp pao-1.3.0/README_RU.md pao-1.3.0/application/README_RU.md
+          cp pao-1.3.0/CHANGELOG.md pao-1.3.0/application/CHANGELOG.md
+          printf '1.3.0\n' > pao-1.3.0/application/VERSION
+      - name: Install dependencies
+        working-directory: pao-1.3.0/application
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt httpx
+      - name: Compile Python
+        working-directory: pao-1.3.0/application
+        run: python -m compileall -q pao
+      - name: Check JavaScript and launchers
+        working-directory: pao-1.3.0/application
+        shell: bash
+        run: |
+          node --check pao/web/static/js/workspace.js
+          node --check pao/web/static/js/views2.js
+          bash -n START_mac.command
+      - name: Run full PAO regression tests
+        working-directory: pao-1.3.0/application
+        run: python -m pytest -q
+      - name: Runtime smoke
+        working-directory: pao-1.3.0/application
+        run: python tests/runtime_smoke.py
+      - name: Build ZIP, manifest and SHA-256
+        working-directory: pao-1.3.0/application
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../build
+          find . -type d \( -name "__pycache__" -o -name ".pytest_cache" -o -name ".venv" -o -name "pao_data" \) -prune -exec rm -rf {} +
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          files=[]
+          for p in sorted(Path('.').rglob('*')):
+              if p.is_file() and p.name not in {'SHA256SUMS.txt','BUILD_MANIFEST.json'}:
+                  b=p.read_bytes()
+                  files.append({'path':p.as_posix(),'size':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+          Path('BUILD_MANIFEST.json').write_text(json.dumps({'version':'1.3.0','files':files},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          Path('SHA256SUMS.txt').write_text(''.join(f"{x['sha256']}  {x['path']}\n" for x in files),encoding='utf-8')
+          PY
+          zip -qr -UN=UTF8 ../build/PAO-1.3.0.zip .
+          python - <<'PY'
+          import hashlib, json, zipfile
+          from pathlib import Path
+          archive = Path("../build/PAO-1.3.0.zip")
+          with zipfile.ZipFile(archive) as zf:
+              names = set(zf.namelist())
+              manifest = json.loads(zf.read("BUILD_MANIFEST.json"))
+              missing = [x["path"] for x in manifest["files"] if x["path"] not in names]
+              mismatched = []
+              for item in manifest["files"]:
+                  if item["path"] not in names:
+                      continue
+                  payload = zf.read(item["path"])
+                  if len(payload) != item["size"] or hashlib.sha256(payload).hexdigest() != item["sha256"]:
+                      mismatched.append(item["path"])
+              if missing or mismatched:
+                  raise SystemExit(f"Manifest verification failed: missing={missing[:10]}, mismatched={mismatched[:10]}")
+              print(f"Manifest verified: {len(manifest['files'])} files; UTF-8 paths preserved.")
+          PY
+          cd ../build
+          sha256sum PAO-1.3.0.zip > PAO-1.3.0.zip.sha256
+          unzip -t PAO-1.3.0.zip
+          sha256sum -c PAO-1.3.0.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PAO-1.3.0
+          path: |
+            pao-1.3.0/build/PAO-1.3.0.zip
+            pao-1.3.0/build/PAO-1.3.0.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  runtime-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15, windows-latest]
+    timeout-minutes: 10
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Assemble application
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p pao-1.2.0/application pao-1.3.0/application
+          cp -a pao-1.1.0/application/. pao-1.2.0/application/
+          base64 -d pao-1.2.0/patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
+          git apply --check --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
+          git apply --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
+          cp -a pao-1.2.0/application/. pao-1.3.0/application/
+          cp -a pao-1.3.0/overlay/application/. pao-1.3.0/application/
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          app = Path("pao-1.3.0/application/pao/web/app.py")
+          source = app.read_text(encoding="utf-8")
+          anchor = "    return app\n\n\ndef serve("
+          if "app.include_router(workspace_router)" not in source:
+              if anchor not in source:
+                  raise SystemExit("Cannot integrate workspace router: app.py anchor missing")
+              source = source.replace(anchor, "    from pao.web.workspace import router as workspace_router\n    app.include_router(workspace_router)\n\n" + anchor)
+              app.write_text(source, encoding="utf-8")
+          index = Path("pao-1.3.0/application/pao/web/static/index.html")
+          html = index.read_text(encoding="utf-8")
+          if 'src="/static/js/workspace.js"' not in html:
+              html = html.replace("</body>", '<script src="/static/js/workspace.js"></script>\n</body>')
+              index.write_text(html, encoding="utf-8")
+          init_file = Path("pao-1.3.0/application/pao/__init__.py")
+          init_text = init_file.read_text(encoding="utf-8")
+          init_file.write_text(re.sub(r'__version__\s*=\s*"[^"]+"', '__version__ = "1.3.0"', init_text), encoding="utf-8")
+          smoke = Path("pao-1.3.0/application/tests/runtime_smoke.py")
+          smoke_text = smoke.read_text(encoding="utf-8")
+          smoke.write_text(re.sub(r'health.get\("version"\) != "[^"]+"', 'health.get("version") != "1.3.0"', smoke_text), encoding="utf-8")
+          html = index.read_text(encoding="utf-8")
+          html = re.sub(r"v\d+\.\d+\.\d+(?:-dev)?", "v1.3.0", html)
+          index.write_text(html, encoding="utf-8")
+          Path("pao-1.3.0/application/VERSION").write_text("1.3.0\n", encoding="utf-8")
+          PY
+          # Переписываем оба INCOMING endpoint целиком, чтобы исключения применялись без изменения остальных API.
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          app = Path("pao-1.3.0/application/pao/web/app.py")
+          source = app.read_text(encoding="utf-8")
+          plan_pattern = r'    @app.get\("/api/incoming/plan"\)\n    def incoming_plan_view\([^\n]*\).*?(?=    @app.post\("/api/incoming"\))'
+          plan_replacement = '''    @app.get("/api/incoming/plan")
+              def incoming_plan_view(request: Request, scan_id: str | None = None) -> dict[str, Any]:
+                  data = scan_or_404(scan_id)
+                  from pao.core.incoming import incoming_plan
+                  from pao.web.workspace import filter_scan_for_incoming
+                  incoming = data.get("incoming") or {}
+                  if not incoming or "projects" not in incoming:
+                      incoming = incoming_plan(filter_scan_for_incoming(request, data))
+                  return incoming
+          
+          '''
+          source, plan_count = re.subn(plan_pattern, plan_replacement, source, count=1, flags=re.S)
+          create_pattern = r'    @app.post\("/api/incoming"\)\n    def incoming_create\([^\n]*\).*?(?=    @app\.)'
+          create_replacement = '''    @app.post("/api/incoming")
+              def incoming_create(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+                  confirmed = payload.get("confirmed") is True
+                  from pao.web.workspace import incoming_with_exclusions
+                  return incoming_with_exclusions(service, request, payload.get("scan_id") or None, confirmed)
+          
+          '''
+          source, create_count = re.subn(create_pattern, create_replacement, source, count=1, flags=re.S)
+          if plan_count != 1 or create_count != 1:
+              raise SystemExit(f"INCOMING endpoint integration failed: plan={plan_count}, create={create_count}")
+          app.write_text(source, encoding="utf-8")
+          PY
+      - name: Install runtime dependencies
+        working-directory: pao-1.3.0/application
+        run: python -m pip install -r requirements.txt
+      - name: Runtime smoke
+        working-directory: pao-1.3.0/application
+        run: python tests/runtime_smoke.py
