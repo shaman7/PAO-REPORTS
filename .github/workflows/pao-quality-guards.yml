@@ -19,6 +19,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Compile Python source overlay
+        env:
+          PYTHONPATH: application
+        run: python -m compileall -q application/pao
+      - name: Check JavaScript syntax
+        run: node --check application/pao/web/static/js/views2.js
       - name: Run PAO 1.1.0 regression tests
         env:
           PYTHONPATH: application
