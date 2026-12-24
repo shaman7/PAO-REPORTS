@@ -22,7 +22,7 @@
 
 ## Результаты CI
 
-[GitHub Actions run #134](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611094465):
+[GitHub Actions run #139](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611542999):
 - 42 исходных теста PAO v1.0.0 — пройдены;
 - 33 новых регрессионных теста — пройдены;
 - всего **75 тестов OK**;
@@ -30,13 +30,15 @@
 - runtime smoke на Linux и Windows — OK;
 - macOS runner пока ожидает запуска.
 
-## Архив
+## Проверенный CI-архив
 
-`PAO-1.1.0-dev.zip`: 112 файлов, 149682 байта, без кэшей.
+`PAO-1.1.0-dev.zip`: 112 файлов, 149631 байт, без кэшей.
 
-SHA-256: `674c949d3d712b7928141af008f4149ae9cf513d628ecd612b93b4f131f7c261`.
+SHA-256: `3540499cd288c79aad33a875400b98d34b6fc93450532e2799e54d09f50f4ead`.
 
-Артефакт: [GitHub Actions run #134](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611094465).
+Artifact ID: `17778352639`, срок хранения — 30 дней. Внутренний `SHA256SUMS.txt` проверен: 86 записей, расхождений нет.
+
+В `main` отдельно загружен архив с тем же именем, но другим SHA-256 (`b873283e…`). Он не побайтно идентичен CI artifact; детали сравнения — в [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md). Для проверки этой ветки используй CI artifact run #139.
 
 ## Проверка исходных отчётов
 
