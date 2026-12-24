@@ -30,7 +30,12 @@ jobs:
           set -euo pipefail
           mkdir -p pao-1.2.0/application pao-1.4.0/application
           cp -a pao-1.1.0/application/. pao-1.2.0/application/
-          base64 -d pao-1.2.0/patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
+          python - <<'PY'
+          import base64, gzip
+          from pathlib import Path
+          encoded = Path("pao-1.2.0/patches/0001-duplicate-management.patch.gz.b64").read_bytes()
+          Path("/tmp/pao-1.2.0.patch").write_bytes(gzip.decompress(base64.b64decode(encoded)))
+          PY
           git apply --check --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
           git apply --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
           cp -a pao-1.2.0/application/. pao-1.4.0/application/
@@ -186,7 +191,12 @@ jobs:
           set -euo pipefail
           mkdir -p pao-1.2.0/application pao-1.4.0/application
           cp -a pao-1.1.0/application/. pao-1.2.0/application/
-          base64 -d pao-1.2.0/patches/0001-duplicate-management.patch.gz.b64 | gzip -dc > /tmp/pao-1.2.0.patch
+          python - <<'PY'
+          import base64, gzip
+          from pathlib import Path
+          encoded = Path("pao-1.2.0/patches/0001-duplicate-management.patch.gz.b64").read_bytes()
+          Path("/tmp/pao-1.2.0.patch").write_bytes(gzip.decompress(base64.b64decode(encoded)))
+          PY
           git apply --check --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
           git apply --directory=pao-1.2.0/application /tmp/pao-1.2.0.patch
           cp -a pao-1.2.0/application/. pao-1.4.0/application/
