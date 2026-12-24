@@ -2,7 +2,7 @@ name: PAO 1.4.0 Project Intelligence
 
 on:
   push:
-    branches: [work/pao-1.4.0-project-intelligence]
+    branches: [work/pao-1.4.0-project-intelligence, work/pao-1.4.1-source-scoped-incoming]
     paths:
       - "pao-1.4.0/**"
       - "pao-1.2.0/**"
