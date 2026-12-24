@@ -27,6 +27,8 @@ jobs:
         run: python -m compileall -q application/pao
       - name: Check JavaScript syntax
         run: node --check application/pao/web/static/js/views2.js
+      - name: Check macOS launcher syntax
+        run: bash -n application/START_mac.command
       - name: Run original PAO v1.0.0 tests
         env:
           PYTHONPATH: application
