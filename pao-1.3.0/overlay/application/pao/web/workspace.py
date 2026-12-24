@@ -6,7 +6,18 @@
 """
 from __future__ import annotations
 
-import hashlib\nimport json\nimport mimetypes\nimport posixpath\nimport sqlite3\nimport time\nimport zipfile\nfrom html.parser import HTMLParser\nfrom pathlib import Path\nfrom typing import Any\nfrom urllib.parse import quote, unquote, urlsplit\n
+import hashlib
+import json
+import mimetypes
+import posixpath
+import sqlite3
+import time
+import zipfile
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+from urllib.parse import quote, unquote, urlsplit
+
 from fastapi import APIRouter, Body, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
