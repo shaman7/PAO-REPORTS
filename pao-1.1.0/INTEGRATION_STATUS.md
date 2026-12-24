@@ -4,27 +4,29 @@
 
 | Модуль | Изменение |
 |---|---|
-| `version_analyzer/analyzer.py` | Исключены версии из лицензий/SPDX/copyright/зависимостей; добавлены канонические источники VERSION/CHANGELOG; убраны дубли |
-| `archive_analyzer/analyzer.py` | Признаки библиотек берутся из dependency/metadata-файлов, а не из произвольной прозы |
+| `version_analyzer/analyzer.py` | Исключены версии из лицензий/SPDX/copyright/зависимостей; VERSION/CHANGELOG канонические; убраны дубли |
+| `archive_analyzer/analyzer.py` | Признаки библиотек берутся из dependency/metadata-файлов |
 | `core/pipeline.py` | Идентичность внешнего ZIP отделена от упоминаний проектов во вложенных текстах |
-| `reports/project_report.py` | «Другие проекты» отделены от настоящих UNKNOWN |
+| `reports/project_report.py` | «Другие проекты» отделены от настоящих UNKNOWN; обе группы показываются отдельно |
 | `core/report_scope.py`, `reports/generator.py` | Счётчики файлов и UNKNOWN пересчитываются по фактическому набору записей отчёта |
 | `core/incoming.py`, `web/static/js/views2.js` | Исправлены числовые счётчики и статусы копирования INCOMING |
-| `duplicate_detector/detector.py` | Точный дубликат подтверждается SHA-256; сходство не выдаётся за точное совпадение |
+| `pao/main.py` | UTF-8 для stdout/stderr; исправлена ошибка запуска на Windows с русским сообщением |
+| `duplicate_detector/detector.py` | Точный дубликат подтверждается SHA-256 |
 
 ## Проверки CI
 
-GitHub Actions [run #128](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610698137) — **success**.
+GitHub Actions [run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753).
 
-- 42 исходных теста PAO v1.0.0 — пройдены.
-- 33 регрессионных теста PAO 1.1.0-dev — пройдены.
+- 42 исходных теста PAO v1.0.0 — OK.
+- 33 регрессионных теста PAO 1.1.0-dev — OK.
 - Всего: **75 тестов OK**.
 - Python compileall — OK.
 - JavaScript node --check — OK.
-- Синтаксис macOS launcher (bash -n) — OK.
-- Сборка ZIP и загрузка артефакта GitHub Actions — OK.
-
-Есть предупреждения окружения (Starlette/httpx и Node.js Actions), но ошибок и падений тестов нет.
+- bash -n macOS launcher — OK.
+- Runtime smoke Linux — OK.
+- Runtime smoke Windows — OK (после исправления UTF-8 console output).
+- macOS runtime job пока в очереди; его результат не подтверждён.
+- ZIP build и upload artifact — OK.
 
 ## Проверка исходных отчётов
 
@@ -33,25 +35,24 @@ GitHub Actions [run #128](https://github.com/shaman7/PAO-REPORTS/actions/runs/51
 - Исходный скан: 3571 файл.
 - Настоящий UNKNOWN: 3146.
 - BLE_AMAZFIT: 7 файлов, включая 5 ZIP.
-- 418 файлов, ошибочно показанных как UNKNOWN в старом BLE project report, на самом деле относятся к другим известным проектам.
-- Исправленная логика проектного отчёта разделяет выбранный проект, другие известные проекты и глобальные UNKNOWN.
+- 418 файлов, показанных как UNKNOWN в старом BLE project report, на самом деле относятся к другим известным проектам.
+- Исправленная логика разделяет выбранный проект, другие известные проекты и глобальные UNKNOWN.
 
 ## Собранный дистрибутив
 
 - Файл: `PAO-1.1.0-dev.zip`.
-- Размер: 148072 байта.
-- Содержимое: 86 файлов, включая оба запускателя, README, CHANGELOG, отчёты-примеры и SHA256SUMS.
-- ZIP integrity: проверка архива прошла.
-- Runtime smoke test в GitHub Actions: Linux и Windows — success; `/`, `/api/health`, `/api/state`, `/api/progress` вернули HTTP 200. macOS runner пока ожидает запуска; bash-синтаксис launcher проверен.
-- End-to-end скан синтетической папки из 18 файлов завершён; созданы 7 отчётов, классификация и UNKNOWN totals согласованы.
-- Служебные `__pycache__`, `.pyc`, `.pytest_cache` в повторной сборке отсутствуют.
-- SHA-256: `091b3d54ea79b8fdc63b8ed2bcbaa206837e052b2c7be3a1de5cdb41d816fafa`.
-- Артефакт доступен в [GitHub Actions run #128](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610698137), хранение артефакта — 30 дней.
+- Размер: **149323 байта**.
+- Содержимое: **112 файлов**.
+- Кэши `__pycache__`, `.pyc`, `.pytest_cache` исключены.
+- ZIP integrity — OK.
+- SHA-256: `47ee5b528e7dc2d6498335bfe2bf91ba23cc0c27eb0539f7e4bedaf2a4230faa`.
+- Artifact ID: `17779095157`; доступен в [GitHub Actions run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753), срок хранения — 30 дней.
+- Скачанный ZIP дополнительно распакован и проверен: compileall, bash -n, node --check и `python -m pao.main --help` — OK.
 
 ## Что ещё не подтверждено
 
-- Запуск программы на реальном macOS и Windows пользователем не проверен; CI проверил синтаксис macOS launcher, но не полноценный запуск обеих ОС.
-- Полный повторный скан исходной папки SOURCE не выполнялся: в репозитории есть отчёты, но нет исходного набора пользовательских файлов.
-- Поэтому это **тестовый дистрибутив 1.1.0-dev**, а не окончательно подтверждённый production-релиз.
+- Полноценный запуск на macOS: runner job ожидает запуска; проверка bash-синтаксиса прошла.
+- Повторное сканирование исходной пользовательской папки SOURCE: исходного набора файлов в репозитории нет.
+- Поэтому это **тестовый дистрибутив 1.1.0-dev**, а не окончательный production-релиз.
 
 `main` и исходный `Project_Archive_Organizer_v1.0.0.zip` не изменялись.
