@@ -1,7 +1,7 @@
 [project]
 name = "pao-reports"
 version = "1.2.0"
-description = "Local project archive scanner and report generator"
+description = "Локальный сканер архивов проектов и генератор отчётов"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115,<1.0",

@@ -1,4 +1,4 @@
-name: PAO tests
+name: Тесты PAO
 
 on:
   push:
