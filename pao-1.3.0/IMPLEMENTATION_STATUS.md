@@ -25,6 +25,8 @@ PR: [#3](https://github.com/shaman7/PAO-REPORTS/pull/3)
 
 ## Проверки
 
+- Исправлена интеграция INCOMING: оба endpoint переписываются целиком на этапе сборки, чтобы исключить ошибку отступов и гарантировать применение постоянных исключений.
+
 - Добавлен GitHub Actions workflow `.github/workflows/pao-1.3.0.yml`.
 - Workflow собирает проверенную базу 1.1.0 + patch управления дублями 1.2.0 + overlay 1.3.0, запускает compileall, JS syntax check, pytest, runtime smoke и кроссплатформенные smoke jobs (Linux/macOS/Windows), затем формирует ZIP, manifest и SHA-256.
 - После изменения интеграции запущена отдельная финальная CI-проверка. Ранее на одном из промежуточных коммитов успешно прошли сборка окружения, compileall, JavaScript syntax check и полный pytest; runtime smoke/build artifact были отменены новым push. Успешное завершение финальной проверки и ZIP пока НЕ подтверждены.
