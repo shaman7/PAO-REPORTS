@@ -337,7 +337,7 @@ def preview(request: Request, scan_id: str, path: str):
         except zipfile.BadZipFile: raise HTTPException(400,"Повреждённый ZIP.")
         return {"kind":"archive","items":rows,"truncated":len(rows)>=2000}
     if ext==".pdf":
-        return FileResponse(target,media_type="application/pdf",headers={"Content-Disposition":"attachment"})
+        return FileResponse(target,media_type="application/pdf",headers={"Content-Disposition":"inline","X-Content-Type-Options":"nosniff"})
     if ext in {".txt",".md",".json",".py",".js",".css",".html",".htm",".yaml",".yml",".toml",".ini",".xml",".csv",".log"}:
         raw=target.read_bytes()[:2_000_000]
         return {"kind":"text" if ext in {".txt",".md",".json",".csv",".log"} else "source",
