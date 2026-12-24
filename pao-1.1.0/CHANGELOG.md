@@ -22,11 +22,12 @@
 - Реальные агрегированные отчёты PAO v1.0.0 проверены; см. REPORTS_VALIDATION.md.
 - Тестовый ZIP собран, распакован и проверен; SHA-256 sidecar проверен отдельно.
 
-CI: [GitHub Actions run #134](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611094465).
+CI: [GitHub Actions run #139](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611542999).
 
 ## Тестовый дистрибутив
 
-- `PAO-1.1.0-dev.zip`: 112 файлов, 149682 байта.
-- SHA-256: `674c949d3d712b7928141af008f4149ae9cf513d628ecd612b93b4f131f7c261`.
+- `PAO-1.1.0-dev.zip`: 112 файлов, 149631 байт.
+- SHA-256: `3540499cd288c79aad33a875400b98d34b6fc93450532e2799e54d09f50f4ead`.
+- Artifact ID: `17778352639` (срок хранения — 30 дней).
 
-Это рабочая тестовая сборка, не production-релиз. Полноценный runtime smoke на macOS и повторное сканирование исходного пользовательского SOURCE-набора ещё не подтверждены.
+Это рабочая тестовая сборка, не production-релиз. Полноценный runtime smoke на macOS и повторное сканирование исходного пользовательского SOURCE-набора ещё не подтверждены. Отдельно загруженный архив в `main` имеет другой checksum; см. INTEGRATION_STATUS.md.
