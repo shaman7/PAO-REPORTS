@@ -18,8 +18,9 @@ class FakeDB:
 
 
 class FakeService:
-    def __init__(self, data):
+    def __init__(self, data, data_dir):
         self.db = FakeDB(data)
+        self.data_dir = data_dir
 
 
 def _client(source: Path):
@@ -27,7 +28,7 @@ def _client(source: Path):
             "projects": [{"name": "Demo"}],
             "files": [{"project": "Demo", "rel_path": "old.zip", "sha256": "a" * 64}]}
     app = FastAPI()
-    app.state.service = FakeService(data)
+    app.state.service = FakeService(data, source.parent / "pao_data")
     app.include_router(router)
     return TestClient(app)
 
@@ -76,5 +77,31 @@ def test_compare_rejects_non_zip(tmp_path: Path):
     client = _client(tmp_path)
     response = client.post("/api/intelligence/compare", json={
         "old_path": "a.txt", "new_path": "b.txt"
+    })
+    assert response.status_code == 400
+
+
+def test_project_decisions_are_source_scoped_and_listed(tmp_path: Path):
+    client = _client(tmp_path)
+    projects = client.get("/api/intelligence/projects").json()
+    project = projects["projects"][0]
+    response = client.put("/api/intelligence/decision", json={
+        "scope": "project", "identity_id": project["project_id"],
+        "project_name": "Demo", "excluded": True, "reason": "не входит в рабочий набор"
+    })
+    assert response.status_code == 200
+    assert response.json()["excluded"] == 1
+    excluded = client.get("/api/intelligence/excluded").json()
+    assert len(excluded["items"]) == 1
+    assert excluded["items"][0]["label"] == ""
+    refreshed = client.get("/api/intelligence/projects").json()
+    assert refreshed["projects"][0]["excluded"] is True
+
+
+def test_decision_rejects_identity_from_another_source(tmp_path: Path):
+    client = _client(tmp_path)
+    response = client.put("/api/intelligence/decision", json={
+        "scope": "project", "identity_id": "prj_wrong",
+        "project_name": "Demo", "excluded": True
     })
     assert response.status_code == 400
