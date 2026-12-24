@@ -20,6 +20,8 @@ from urllib.parse import quote, unquote, urlsplit
 
 from fastapi import APIRouter, Body, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from pao.core.incoming import build_incoming
+from pao.core import pipeline
 
 router = APIRouter(prefix="/api/workspace", tags=["export-workspace"])
 
@@ -63,6 +65,51 @@ def _set_decision(conn, scope: str, key: str, excluded: bool, status: str, reaso
                  (scope,key,int(excluded),status,reason,now))
     conn.execute("INSERT INTO decision_history(scope,item_key,excluded,status,reason,changed_at) VALUES(?,?,?,?,?,?)",
                  (scope,key,int(excluded),status,reason,now))
+
+
+def filter_scan_for_incoming(request: Request, data: dict[str, Any]) -> dict[str, Any]:
+    """Применяет сохранённые исключения перед построением плана/копий INCOMING."""
+    conn=_connect(_db(request))
+    try:
+        files=[]
+        for record in data.get("files",[]):
+            project=str(record.get("project","UNKNOWN"))
+            rel=str(record.get("rel_path") or "")
+            pd=_decision(conn,"project",project)
+            fd=_decision(conn,"file",rel)
+            if pd["excluded"] or fd["excluded"]:
+                continue
+            files.append(record)
+        filtered=dict(data)
+        filtered["files"]=files
+        filtered["projects"]=pipeline._project_stats(files)
+        counts=dict(data.get("counts",{}))
+        counts.update({"files":len(files),"projects":len(filtered["projects"]),
+                       "unknown":sum(1 for f in files if f.get("project")=="UNKNOWN")})
+        filtered["counts"]=counts
+        return filtered
+    finally:
+        conn.close()
+
+
+def incoming_with_exclusions(service, request: Request, scan_id: str | None, confirmed: bool):
+    if not confirmed:
+        raise HTTPException(400,"Создание INCOMING требует отдельного подтверждения (confirmed=true).")
+    data=service.get_scan(scan_id)
+    filtered=filter_scan_for_incoming(request,data)
+    output=Path(data.get("output",""))
+    if not output.exists():
+        raise HTTPException(400,"Папка OUTPUT недоступна.")
+    summary=build_incoming(filtered,output,confirmed=True)
+    data["incoming"]=summary
+    try:
+        data["reports"]=service.regenerate_reports(data.get("scan_id"))
+    except OSError:
+        pass
+    service.db.save_scan(data)
+    service._snapshot_database(output)
+    service._log("INCOMING сформирован с учётом постоянных исключений проекта/файлов",output)
+    return summary
 
 
 @router.get("")
