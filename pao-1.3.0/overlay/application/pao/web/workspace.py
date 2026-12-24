@@ -6,18 +6,9 @@
 """
 from __future__ import annotations
 
-import hashlib
-import json
-import mimetypes
-import os
-import sqlite3
-import time
-import zipfile
-from pathlib import Path
-from typing import Any
-
+import hashlib\nimport json\nimport mimetypes\nimport posixpath\nimport sqlite3\nimport time\nimport zipfile\nfrom html.parser import HTMLParser\nfrom pathlib import Path\nfrom typing import Any\nfrom urllib.parse import quote, unquote, urlsplit\n
 from fastapi import APIRouter, Body, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 router = APIRouter(prefix="/api/workspace", tags=["export-workspace"])
 
@@ -130,15 +121,102 @@ def _safe_file(root: Path, rel: str) -> Path:
     return candidate
 
 
+class _PreviewSanitizer(HTMLParser):
+    """Удаляет активное содержимое и переписывает локальные ресурсы на защищённый endpoint."""
+    DROP = {"script", "form", "iframe", "frame", "frameset", "object", "embed", "applet", "base"}
+    VOID = {"area","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
+    def __init__(self, current_path: str, scan_id: str):
+        super().__init__(convert_charrefs=False)
+        self.current_path=current_path
+        self.scan_id=scan_id
+        self.dropping=0
+        self.parts=[]
+    def _resource(self, value: str) -> str:
+        parsed=urlsplit(value)
+        if parsed.scheme or parsed.netloc or value.startswith("//"):
+            return ""
+        if value.startswith("#") or value.startswith("data:"):
+            return value if value.startswith("#") or value.lower().startswith("data:image/") else ""
+        base=posixpath.dirname(self.current_path)
+        resolved=posixpath.normpath(posixpath.join(base,unquote(parsed.path)))
+        if resolved==".." or resolved.startswith("../") or resolved.startswith("/"):
+            return ""
+        return "/api/workspace/resource?scan_id="+quote(self.scan_id)+"&path="+quote(resolved)
+    def handle_starttag(self, tag, attrs):
+        tag=tag.lower()
+        if self.dropping: 
+            if tag in self.DROP: self.dropping+=1
+            return
+        if tag in self.DROP:
+            self.dropping=1
+            return
+        clean=[]
+        for key,value in attrs:
+            key=key.lower()
+            if key.startswith("on") or key in {"action","formaction","srcdoc","target","integrity","nonce"}: continue
+            if value is not None and key in {"src","poster"}:
+                value=self._resource(value)
+                if not value: continue
+            if value is not None and key=="href":
+                if tag=="link":
+                    value=self._resource(value)
+                    if not value: continue
+                elif value.startswith("#"):
+                    pass
+                else:
+                    continue
+            if value is not None and key=="srcset":
+                continue
+            clean.append((key,value))
+        attrs_text="".join(" "+k if v is None else " "+k+'="'+str(v).replace("&","&amp;").replace('"',"&quot;")+'"' for k,v in clean)
+        self.parts.append("<"+tag+attrs_text+">")
+    def handle_startendtag(self,tag,attrs):
+        self.handle_starttag(tag,attrs)
+        if not self.dropping and tag.lower() not in self.VOID: self.parts.append("</"+tag.lower()+">")
+    def handle_endtag(self,tag):
+        tag=tag.lower()
+        if self.dropping:
+            if tag in self.DROP: self.dropping-=1
+            return
+        if tag not in self.VOID and tag not in self.DROP: self.parts.append("</"+tag+">")
+    def handle_data(self,data):
+        if not self.dropping: self.parts.append(data)
+    def handle_entityref(self,name):
+        if not self.dropping: self.parts.append("&"+name+";")
+    def handle_charref(self,name):
+        if not self.dropping: self.parts.append("&#"+name+";")
+    def handle_comment(self,data):
+        if not self.dropping: self.parts.append("<!--"+data+"-->")
+    def result(self):
+        return "".join(self.parts)
+
+
+@router.get("/resource")
+def preview_resource(request: Request, scan_id: str, path: str):
+    data=_scan(request,scan_id)
+    source=Path(data.get("source","")).resolve()
+    target=_safe_file(source,path)
+    media=mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+    if media in {"text/html","application/xhtml+xml","image/svg+xml","application/javascript","text/javascript"}:
+        raise HTTPException(403,"Активный ресурс запрещён в HTML-предпросмотре.")
+    return FileResponse(target,media_type=media,headers={"X-Content-Type-Options":"nosniff"})
+
+
 @router.get("/preview")
 def preview(request: Request, scan_id: str, path: str):
     data=_scan(request,scan_id)
     source=Path(data.get("source","")).resolve()
     target=_safe_file(source,path)
     ext=target.suffix.lower()
-    if ext in {".html",".htm",".svg",".xhtml"}:
-        # Не отдаём HTML как активную страницу на origin PAO.
-        return JSONResponse({"kind":"html","path":path,"message":"HTML-предпросмотр изолирован: используйте скачивание исходника; активное выполнение HTML в текущей сборке отключено."})
+    if ext in {".html",".htm",".xhtml"}:
+        raw=target.read_text(encoding="utf-8",errors="replace")[:2_000_000]
+        parser=_PreviewSanitizer(path,scan_id)
+        parser.feed(raw)
+        response=HTMLResponse(parser.result())
+        response.headers["Content-Security-Policy"]="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+        response.headers["X-Content-Type-Options"]="nosniff"
+        response.headers["Referrer-Policy"]="no-referrer"
+        return response
     if ext in {".png",".jpg",".jpeg",".webp",".gif"}:
         return FileResponse(target,media_type=mimetypes.guess_type(target.name)[0] or "application/octet-stream")
     if ext in {".zip"}:
