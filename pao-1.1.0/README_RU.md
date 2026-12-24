@@ -22,7 +22,7 @@
 
 ## Результаты CI
 
-[GitHub Actions run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753):
+[GitHub Actions run #134](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611094465):
 - 42 исходных теста PAO v1.0.0 — пройдены;
 - 33 новых регрессионных теста — пройдены;
 - всего **75 тестов OK**;
@@ -32,11 +32,11 @@
 
 ## Архив
 
-`PAO-1.1.0-dev.zip`: 112 файлов, 149323 байта, без кэшей.
+`PAO-1.1.0-dev.zip`: 112 файлов, 149682 байта, без кэшей.
 
-SHA-256: `47ee5b528e7dc2d6498335bfe2bf91ba23cc0c27eb0539f7e4bedaf2a4230faa`.
+SHA-256: `674c949d3d712b7928141af008f4149ae9cf513d628ecd612b93b4f131f7c261`.
 
-Артефакт: [GitHub Actions run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753).
+Артефакт: [GitHub Actions run #134](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611094465).
 
 ## Проверка исходных отчётов
 
