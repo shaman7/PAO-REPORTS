@@ -15,7 +15,7 @@
 
 ## Проверки CI
 
-GitHub Actions [run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753).
+GitHub Actions [run #135](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611184690).
 
 - 42 исходных теста PAO v1.0.0 — OK.
 - 33 регрессионных теста PAO 1.1.0-dev — OK.
@@ -41,12 +41,12 @@ GitHub Actions [run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51
 ## Собранный дистрибутив
 
 - Файл: `PAO-1.1.0-dev.zip`.
-- Размер: **149323 байта**.
-- Содержимое: **112 файлов**.
+- Размер: **149631 байт**.
+- Содержимое: **87 файлов**.
 - Кэши `__pycache__`, `.pyc`, `.pytest_cache` исключены.
 - ZIP integrity — OK.
-- SHA-256: `47ee5b528e7dc2d6498335bfe2bf91ba23cc0c27eb0539f7e4bedaf2a4230faa`.
-- Artifact ID: `17779095157`; доступен в [GitHub Actions run #126](https://github.com/shaman7/PAO-REPORTS/actions/runs/51610479753), срок хранения — 30 дней.
+- SHA-256: `b873283e752decdff50c5e89c1bce52a7347bb0992ac16e803911c1ca90a15b8`.
+- Artifact ID: `17778261898`; доступен в [GitHub Actions run #135](https://github.com/shaman7/PAO-REPORTS/actions/runs/51611184690), срок хранения — 30 дней.
 - Скачанный ZIP дополнительно распакован и проверен: compileall, bash -n, node --check и `python -m pao.main --help` — OK.
 
 ## Что ещё не подтверждено
