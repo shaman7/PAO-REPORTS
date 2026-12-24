@@ -1,3 +1,4 @@
+from pathlib import Path
 import unittest
 
 from pao.archive_analyzer.analyzer import _detect_hints
@@ -42,6 +43,12 @@ class ArchiveIdentityRegressionTests(unittest.TestCase):
             project_hints=[],
         )
         self.assertEqual(result["project"], "UNKNOWN")
+
+    def test_pipeline_does_not_feed_embedded_prose_to_outer_archive_classifier(self):
+        source = Path("application/pao/core/pipeline.py").read_text(encoding="utf-8")
+        self.assertIn('archive.pop("texts", None)', source)
+        self.assertIn("classifier.detect_projects(rel, name, [], libraries, hints)", source)
+        self.assertNotIn("texts.extend(archive_texts)", source)
 
 
 if __name__ == "__main__":
