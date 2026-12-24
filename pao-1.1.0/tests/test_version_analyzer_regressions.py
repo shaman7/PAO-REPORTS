@@ -18,6 +18,7 @@ class VersionAnalyzerRegressionTests(unittest.TestCase):
         self.assertIn(("2.5.0", "CHANGELOG"), {
             (item["version"], item["source"]) for item in result
         })
+        self.assertEqual(len(result), 1, "One heading must produce one version record")
 
     def test_explicit_firmware_version_is_kept(self):
         result = extract_versions(
