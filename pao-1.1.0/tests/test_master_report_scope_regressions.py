@@ -20,6 +20,12 @@ class ReportScopeReconciliationTests(unittest.TestCase):
         self.assertEqual(result["files"], 2)
         self.assertEqual(result["unknown"], 0)
 
+    def test_master_report_uses_reconciled_counts_and_same_unknown_records(self):
+        source = Path("application/pao/reports/generator.py").read_text(encoding="utf-8")
+        self.assertIn("counts = reconcile_file_counts(result.get(\"counts\", {}), files)", source)
+        self.assertIn('"total_files": len(files)', source)
+        self.assertIn("for f in unknown_records", source)
+
 
 if __name__ == "__main__":
     unittest.main()
