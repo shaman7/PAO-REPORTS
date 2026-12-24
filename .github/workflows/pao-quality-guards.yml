@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir -p build
           cd application
-          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          find . -type f ! -path './SHA256SUMS.txt' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
           zip -qr ../build/PAO-1.1.0-dev.zip . -x ".venv/*" "pao_data/*" "__pycache__/*" ".pytest_cache/*"
           cd ../build
           sha256sum PAO-1.1.0-dev.zip > PAO-1.1.0-dev.zip.sha256
