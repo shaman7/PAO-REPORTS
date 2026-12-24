@@ -12,10 +12,10 @@ import json
 import sys
 import zipfile
 from collections import Counter
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any
 
-ARCHIVE = PurePosixPath(__file__).resolve().parents[3] / "REPORTS.zip"
+ARCHIVE = Path(__file__).resolve().parents[2] / "REPORTS.zip"
 
 
 def _read_json(zf: zipfile.ZipFile, name: str) -> dict[str, Any] | None:
